@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Course 11 · Measurement and Decision Loops — W5D Academy</title>
+</head>
+<body>
+
+<article class="prose-w5d">
+
+    <header class="course-head" id="description">
+        <p class="course-eyebrow">Course 11 · Methods track · <span class="verified">verified 2026-08</span></p>
+        <h1>Measurement and Decision Loops</h1>
+        <p class="course-lede">
+            The measurement layer. Metrics that produce decisions instead of dashboards; a weekly loop calibrated to real throughput; refresh prioritisation by expected value; reports that end in a task queue and a single &ldquo;watch&rdquo; item.
+        </p>
+        <div class="callout callout-warning">
+            <p><strong>This file is a partial.</strong> The full course delivers six lessons (11.1 – 11.6) plus a final project. This document contains what has been transcribed so far: the tail of the Lesson 11.4 scenario rubric, and Lessons 11.5, 11.6, the Course 11 final project, the grading rubric, and the Course 11 prompt. Lessons 11.1 – 11.4 (their &ldquo;What / Why / How / Lab / Common mistakes / Scenario&rdquo; bodies) will be delivered in a subsequent part.</p>
+        </div>
+    </header>
+
+    <!-- ================= Lesson 11.4 (tail only) ================= -->
+    <section id="lesson-4">
+        <h2>Lesson 11.4 — Decision loops (rubric continued)</h2>
+        <p class="lesson-status">
+            <strong>Status:</strong> lesson body pending. What follows is the tail of the scenario rubric that concludes Lesson 11.4 in the source document.
+        </p>
+
+        <h3>Scenario assessment 11.4 — rubric (tail)</h3>
+        <div class="rubric">
+            <p>
+                The fix is to lower the cap to two tasks weekly, matching demonstrated throughput, and to make task size explicit — a task should be completable in one sitting, so &ldquo;refresh fourteen pages&rdquo; is a project, not a task. A strong answer also notes the 29% completion rate means the backlog now contains stale tasks reflecting conditions that have changed, and the correct move is to delete the backlog entirely rather than work through it. The strongest answers observe that the loop is working correctly as a detector and failing as a prioritizer: it is surfacing more genuine opportunity than the operation can absorb, which is information about capacity, not about the loop.
+            </p>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- ================= Lesson 11.5 ================= -->
+    <section id="lesson-5">
+        <h2>Lesson 11.5 — Refresh prioritization by expected value</h2>
+
+        <h3>What is it</h3>
+        <p>Ranking refresh candidates by what the refresh is likely to return rather than by what is most stale or most annoying.</p>
+
+        <h3>Why it matters</h3>
+        <p>Refresh capacity is scarce and fixed. Spending it on the wrong pages is the most common quiet waste in a mature content operation.</p>
+
+        <h3>How to do it</h3>
+        <p>Score each candidate:</p>
+<pre><code>Expected value =
+    (current revenue &times; decay risk)
+  + (impressions &times; position gain potential &times; conversion rate)
+  &minus; refresh cost
+
+Override: any regulated page past its review interval
+jumps the queue regardless of score.
+</code></pre>
+        <p>Position gain potential is highest between positions 4 and 12, where a small improvement produces a large click change, and near zero below 30. Decay risk is highest on pages whose value claim is currency.</p>
+        <p>Run the scoring monthly. Refresh the top three to five. Ignore the rest until they score.</p>
+
+        <h3>Lab 11.5 — Scored refresh queue</h3>
+        <p>Score every published page. Rank. Execute the top five. Measure position and revenue change at 28 and 56 days.</p>
+
+        <h3>Common mistakes</h3>
+        <ul>
+            <li>Refreshing the oldest pages, which correlates weakly with value.</li>
+            <li>Refreshing the pages that bother you.</li>
+            <li>Ignoring the regulated-content override.</li>
+            <li>Not measuring afterward, so the scoring model never improves.</li>
+        </ul>
+
+        <h3>Scenario assessment 11.5</h3>
+        <div class="callout">
+            <p>Two candidates. Page A: $340/month revenue, position 6, 12,000 impressions, pricing data eight months stale. Page B: $0 revenue, position 24, 400 impressions, an explainer written two years ago.</p>
+            <p>Which, and why does the answer feel counterintuitive?</p>
+        </div>
+        <div class="rubric">
+            <p><strong>Rubric.</strong> A strong answer selects A clearly: it earns revenue at risk from stale pricing, sits in the highest position-gain band, and has impression volume to convert. B has no revenue, negligible impressions, and sits below the band where refresh moves anything. The counterintuitive part is that B <em>feels</em> more urgent because it is older and performing worse — staleness and poor performance read as neglect. The scoring model corrects for that instinct. The strongest answers add that B's correct disposition is probably consolidation or removal per Course 7, not refresh, and that treating every underperformer as a refresh candidate is how refresh debt becomes unmanageable.</p>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- ================= Lesson 11.6 ================= -->
+    <section id="lesson-6">
+        <h2>Lesson 11.6 — Reporting that produces tasks</h2>
+
+        <h3>What is it</h3>
+        <p>A report format whose output is a decision list, not a data display.</p>
+
+        <h3>Why it matters</h3>
+        <p>Reports read and forgotten cost the time to build and the time to read.</p>
+
+        <h3>How to do it</h3>
+        <p>One page, four sections.</p>
+<pre><code>DURABILITY     3 numbers, each vs last month, each with
+               a one-line reading
+DECISIONS      what we did last period and what happened
+QUEUE          the 2 tasks for this week, with owners
+WATCH          the single thing that would change our
+               strategy if it moves further
+</code></pre>
+        <p>No charts unless a chart is the fastest way to show a trend. No metric without a reading. The &ldquo;watch&rdquo; section is the most valuable and most often omitted — it forces you to name your live hypothesis.</p>
+
+        <h3>Lab 11.6 — Four weekly reports</h3>
+        <p>Produce four. Each one page. Each ending with two tasks. Review the set and note whether the &ldquo;watch&rdquo; item changed and whether it should have.</p>
+
+        <h3>Common mistakes</h3>
+        <ul>
+            <li>Reports longer than a page.</li>
+            <li>Data without interpretation.</li>
+            <li>No record of prior decisions, so nothing is learned.</li>
+            <li>Omitting the watch item, which is where strategic drift becomes visible.</li>
+        </ul>
+
+        <h3>Scenario assessment 11.6</h3>
+        <div class="callout">
+            <p>A monthly report is fourteen pages of charts. The operator says nobody reads it, including them.</p>
+            <p>Fix.</p>
+        </div>
+        <div class="rubric">
+            <p><strong>Rubric.</strong> A strong answer cuts to one page in the four-section format and, critically, identifies that length is the symptom rather than the disease — the report is long because no metric was ever tested against Lesson 11.1's decision question, so everything was included defensively. The fix is the metric register first, then the format. The strongest answers note that a report nobody reads is worse than no report, because it creates the impression of measurement while providing none, and that the operator admitting they do not read their own report is the clearest possible signal.</p>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- ================= Final project ================= -->
+    <section id="final">
+        <h2>Course 11 · Final project</h2>
+<pre><code>1. Metric register with removals justified      (11.1)
+2. Four weekly search reads, decisions logged   (11.2)
+3. Full instrumentation, reconciled             (11.3)
+4. Four loops run, completion rate reported     (11.4)
+5. Scored refresh queue, top five measured      (11.5)
+6. Four one-page reports                        (11.6)
+</code></pre>
+
+        <h3>Course 11 · Grading rubric</h3>
+        <table>
+            <thead>
+                <tr><th>Criterion</th><th>Strong</th><th>Weak</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Metrics</td><td>Decision attached to each, removals made</td><td>Everything reported</td></tr>
+                <tr><td>Search read</td><td>Ratio trended, 4–15 worked</td><td>Total clicks</td></tr>
+                <tr><td>Instrumentation</td><td>Source page carried, reconciled</td><td>Events without parameters</td></tr>
+                <tr><td>Loop</td><td>Run weekly, capped, tasks completed</td><td>Skipped, uncapped</td></tr>
+                <tr><td>Refresh</td><td>Scored by expected value</td><td>Oldest first</td></tr>
+                <tr><td>Reporting</td><td>One page, ends in tasks</td><td>Chart display</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Course 11 · Prompt</h3>
+<pre><code>Act as an analytics lead who is judged on decisions made,
+not dashboards built.
+
+Sites: [LIST]
+Monetization: [MIX]
+Operator capacity for optimization work: [HOURS/WEEK]
+
+Produce:
+1. A metric register. For each metric, state the decision it
+   drives. Remove any metric with no decision attached.
+   Order the survivors: durability, trajectory, operations.
+2. Four weekly Search Console views, including how to trend
+   the impression-to-click ratio and how to reconcile
+   generative-surface reporting against manual observation.
+3. Event specification with required parameters, consent
+   sequencing, and a monthly reconciliation procedure.
+4. A weekly decision loop with time-boxed sections and a task
+   cap set to the stated capacity, not above it.
+5. A refresh prioritisation formula with a regulated-content
+   override.
+6. A one-page report template ending in a task queue and a
+   single "watch" item.
+
+Rules:
+- Do not propose metrics without attached decisions.
+- Set the task cap at or below demonstrated throughput.
+- Mark any claim about current Search Console fields as
+  "needs verification against current documentation."
+</code></pre>
+
+        <div class="callout callout-success">
+            <p><strong>Next in Course 11:</strong> Lessons 11.1 (metric register &amp; decision-attached measurement), 11.2 (weekly Search Console reads), 11.3 (instrumentation &amp; reconciliation), and the full 11.4 body (decision loops) will be delivered as a subsequent part and slotted in above.</p>
+        </div>
+    </section>
+
+</article>
+
+</body>
+</html>

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="W5D Academy — SEO, Owned-Audience & High-Value Publishing Mastery. A thirteen-course curriculum rebuilt for the answer-engine era. HumanIT · 2030B.">
+    <meta name="keywords" content="W5D, W5D Academy, HumanIT, 2030B, SEO course, answer engine, owned audience, publishing, kill criteria, decision economics">
+    <meta name="author" content="W5D — HumanIT / 2030B">
+    <title>W5D Academy — SEO, Owned-Audience & Publishing Mastery</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236328FF'/%3E%3Ctext x='50%25' y='55%25' font-family='Inter,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle' dominant-baseline='middle'%3EW5%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+    <!-- Tailwind config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50:  '#f3efff', 100: '#e6dcff', 200: '#cab4ff', 300: '#a886ff', 400: '#8a5cff',
+                            500: '#6328FF', 600: '#5421e0', 700: '#4419b3', 800: '#321285', 900: '#1f0a5c'
+                        },
+                        accent: '#00C4FD',
+                        ink: '#0b0b1a'
+                    },
+                    boxShadow: {
+                        soft: '0 10px 40px -10px rgba(99, 40, 255, 0.25)',
+                        ring: '0 0 0 8px rgba(99, 40, 255, 0.08)'
+                    },
+                    animation: {
+                        'spin-slow': 'spin 18s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+                        'fade-up': 'fadeUp .8s ease-out both'
+                    },
+                    keyframes: {
+                        float:     { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-12px)' } },
+                        pulseSoft: { '0%,100%': { opacity: '.6', transform: 'scale(1)' }, '50%': { opacity: '1', transform: 'scale(1.04)' } },
+                        fadeUp:    { '0%': { opacity: '0', transform: 'translateY(24px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-white text-slate-700 font-sans antialiased dark:bg-ink dark:text-slate-300">
+
+    <!-- ============== HEADER + MEGA MENU ============== -->
+    <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-3" aria-label="Primary">
+            <div id="nav-shell" class="flex items-center justify-between gap-4 rounded-2xl border border-slate-200/70 bg-white/85 backdrop-blur-md px-4 sm:px-6 py-3 shadow-soft dark:border-white/10 dark:bg-white/5">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 group shrink-0">
+                    <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white font-bold shadow-soft group-hover:scale-105 transition-transform">W5</span>
+                    <span class="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">W5D</span>
+                    <span class="hidden md:inline-block text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full dark:bg-brand-500/10">Academy · 2030B</span>
+                </a>
+
+                <!-- Desktop nav (relative parent → the mega panel positions from here, spanning full width) -->
+                <ul id="primary-nav" class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+
+                    <!-- MEGA: Curriculum -->
+                    <li class="mega-item">
+                        <button type="button" class="nav-link nav-link-trigger" aria-haspopup="true" aria-expanded="false" data-mega="curriculum">
+                            Curriculum
+                            <iconify-icon icon="lucide:chevron-down" width="14" class="nav-caret"></iconify-icon>
+                        </button>
+                    </li>
+
+                    <!-- MEGA: Tracks -->
+                    <li class="mega-item">
+                        <button type="button" class="nav-link nav-link-trigger" aria-haspopup="true" aria-expanded="false" data-mega="tracks">
+                            Tracks &amp; method
+                            <iconify-icon icon="lucide:chevron-down" width="14" class="nav-caret"></iconify-icon>
+                        </button>
+                    </li>
+
+                    <!-- MEGA: Resources -->
+                    <li class="mega-item">
+                        <button type="button" class="nav-link nav-link-trigger" aria-haspopup="true" aria-expanded="false" data-mega="resources">
+                            Resources
+                            <iconify-icon icon="lucide:chevron-down" width="14" class="nav-caret"></iconify-icon>
+                        </button>
+                    </li>
+
+                    <li><a href="courses.html" class="nav-link">Course reader</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <!-- Right actions -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="theme-toggle" aria-label="Toggle theme" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5">
+                        <iconify-icon id="theme-icon" icon="bi:sun" width="18"></iconify-icon>
+                    </button>
+                    <a href="courses.html" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-brand-600 transition-colors">
+                        Open the Academy
+                        <iconify-icon icon="lucide:arrow-up-right" width="16"></iconify-icon>
+                    </a>
+                    <button id="mobile-toggle" aria-label="Open menu" aria-expanded="false" class="lg:hidden grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-700 dark:border-white/10 dark:text-slate-200">
+                        <iconify-icon icon="solar:hamburger-menu-line-duotone" width="22"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============== MEGA PANELS (single shared container, absolute-positioned under the nav bar) ============== -->
+            <div id="mega-root" class="mega-root hidden lg:block" aria-hidden="true">
+
+                <!-- Curriculum -->
+                <div class="mega-panel" data-mega-panel="curriculum" role="region" aria-label="Curriculum">
+                    <div class="mega-grid mega-grid-curriculum">
+                        <div class="mega-col">
+                            <p class="mega-eyebrow">Foundation &amp; kernel</p>
+                            <a class="mega-link" href="courses.html#/front-matter">
+                                <span class="mega-badge mega-badge-fm">FM</span>
+                                <span>
+                                    <span class="mega-link-title">Front Matter</span>
+                                    <span class="mega-link-sub">Why this version exists, governing question, standing rules.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link" href="courses.html#/course-0">
+                                <span class="mega-badge mega-badge-c0">C0</span>
+                                <span>
+                                    <span class="mega-link-title">Decision Economics &amp; Kill Criteria</span>
+                                    <span class="mega-link-sub">Cost model, runway, kill triggers, platform risk.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link" href="courses.html#/course-1">
+                                <span class="mega-badge mega-badge-c1">C1</span>
+                                <span>
+                                    <span class="mega-link-title">Search Foundations · Answer-Engine Era</span>
+                                    <span class="mega-link-sub">Pipeline, zero-click, intent, citation-worthiness.</span>
+                                </span>
+                            </a>
+                        </div>
+
+                        <div class="mega-col">
+                            <p class="mega-eyebrow">Portfolio construction</p>
+                            <a class="mega-link mega-link-roadmap" href="courses.html#/course-2">
+                                <span class="mega-badge mega-badge-mut">C2</span>
+                                <span>
+                                    <span class="mega-link-title">Niche Selection &amp; Displacement Analysis</span>
+                                    <span class="mega-link-sub">Absorption risk × incumbent authority × reviewers.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link mega-link-roadmap" href="courses.html#/course-3">
+                                <span class="mega-badge mega-badge-mut">C3</span>
+                                <span>
+                                    <span class="mega-link-title">Owned Audience First</span>
+                                    <span class="mega-link-sub">Newsletter as product · retention promoted to C3.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link mega-link-roadmap" href="courses.html#/course-4">
+                                <span class="mega-badge mega-badge-mut">C4</span>
+                                <span>
+                                    <span class="mega-link-title">Architecture, Cloudflare, Legal</span>
+                                    <span class="mega-link-sub">Origin certs, HSTS, counsel-first questions.</span>
+                                </span>
+                            </a>
+                        </div>
+
+                        <div class="mega-col">
+                            <p class="mega-eyebrow">Methods &amp; operations</p>
+                            <a class="mega-link mega-link-roadmap" href="courses.html#/course-5">
+                                <span class="mega-badge mega-badge-mut">C5</span>
+                                <span>
+                                    <span class="mega-link-title">Technical SEO &amp; Performance</span>
+                                    <span class="mega-link-sub">Crawl budget · CWV · extractability.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link mega-link-roadmap" href="courses.html#/course-7">
+                                <span class="mega-badge mega-badge-mut">C7</span>
+                                <span>
+                                    <span class="mega-link-title">Content, E-E-A-T &amp; Editorial Economics</span>
+                                    <span class="mega-link-sub">Cost per brief/draft/review · reviewer SOP.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link mega-link-roadmap" href="courses.html#/course-11">
+                                <span class="mega-badge mega-badge-mut">C11</span>
+                                <span>
+                                    <span class="mega-link-title">Measurement &amp; Decision Loops</span>
+                                    <span class="mega-link-sub">Reports that produce tasks · refresh by expected value.</span>
+                                </span>
+                            </a>
+                        </div>
+
+                        <div class="mega-col mega-col-cta">
+                            <p class="mega-eyebrow">Capstone</p>
+                            <a class="mega-cta" href="courses.html#/course-13">
+                                <iconify-icon icon="ph:rocket-duotone" width="24"></iconify-icon>
+                                <span>
+                                    <span class="mega-cta-title">C13 · Launch three sites</span>
+                                    <span class="mega-cta-sub">6–18 months of operation, enforced kill reviews.</span>
+                                </span>
+                            </a>
+                            <a class="mega-mini" href="#curriculum">
+                                <iconify-icon icon="lucide:list-ordered" width="16"></iconify-icon>
+                                Full curriculum map
+                            </a>
+                            <a class="mega-mini" href="courses.html">
+                                <iconify-icon icon="lucide:book-open" width="16"></iconify-icon>
+                                Open the reader
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tracks & method -->
+                <div class="mega-panel" data-mega-panel="tracks" role="region" aria-label="Tracks and method">
+                    <div class="mega-grid mega-grid-tracks">
+                        <div class="mega-col">
+                            <p class="mega-eyebrow">Two tracks, deliberately separated</p>
+                            <a class="mega-link" href="#tracks">
+                                <span class="mega-dot mega-dot-methods"></span>
+                                <span>
+                                    <span class="mega-link-title">Methods</span>
+                                    <span class="mega-link-sub">Reusable technique — search, technical, on-page, measurement.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link" href="#tracks">
+                                <span class="mega-dot mega-dot-portfolio"></span>
+                                <span>
+                                    <span class="mega-link-title">Portfolio</span>
+                                    <span class="mega-link-sub">Business decisions — niches, audience, monetization, pruning.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link" href="#tracks">
+                                <span class="mega-dot mega-dot-foundation"></span>
+                                <span>
+                                    <span class="mega-link-title">Foundation</span>
+                                    <span class="mega-link-sub">Front Matter · standing rules · risk register.</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-eyebrow">The six-lesson spine</p>
+                            <ul class="mega-list">
+                                <li><span class="mega-num">1</span> What is it</li>
+                                <li><span class="mega-num">2</span> Why it matters</li>
+                                <li><span class="mega-num">3</span> How to do it</li>
+                                <li><span class="mega-num">4</span> Lab</li>
+                                <li><span class="mega-num">5</span> Common mistakes</li>
+                                <li><span class="mega-num">6</span> Scenario assessment</li>
+                            </ul>
+                            <p class="mega-note">No recall quizzes. Rubrics only.</p>
+                        </div>
+                        <div class="mega-col mega-col-cta">
+                            <p class="mega-eyebrow">Governing question</p>
+                            <blockquote class="mega-quote">
+                                &ldquo;Why would anyone come back to us if Google disappeared tomorrow?&rdquo;
+                            </blockquote>
+                            <a class="mega-mini" href="courses.html#/front-matter">
+                                <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                                Read the Front Matter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources -->
+                <div class="mega-panel" data-mega-panel="resources" role="region" aria-label="Resources">
+                    <div class="mega-grid mega-grid-resources">
+                        <div class="mega-col">
+                            <p class="mega-eyebrow">For learners</p>
+                            <a class="mega-link" href="courses.html">
+                                <iconify-icon icon="lucide:book-open" class="mega-ico"></iconify-icon>
+                                <span>
+                                    <span class="mega-link-title">Course reader</span>
+                                    <span class="mega-link-sub">Tree navigation, bookmarks, notes, progress.</span>
+                                </span>
+                            </a>
+                            <a class="mega-link" href="courses.html#/course-0">
+                                <iconify-icon icon="lucide:play-circle" class="mega-ico"></iconify-icon>
+                                <span>
+                                    <span class="mega-link-title">Start with Course 0</span>
+                                    <span class="mega-link-sub">Decision economics before any SEO.</span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-eyebrow">Under the hood</p>
+                            <div class="mega-link mega-link-static">
+                                <iconify-icon icon="lucide:database" class="mega-ico"></iconify-icon>
+                                <span>
+                                    <span class="mega-link-title">Local-first, IndexedDB</span>
+                                    <span class="mega-link-sub">Your progress, bookmarks and notes stay on your device.</span>
+                                </span>
+                            </div>
+                            <div class="mega-link mega-link-static">
+                                <iconify-icon icon="lucide:file-check-2" class="mega-ico"></iconify-icon>
+                                <span>
+                                    <span class="mega-link-title">Verified 2026-08</span>
+                                    <span class="mega-link-sub">Every claim tagged and dated.</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mega-col mega-col-cta">
+                            <p class="mega-eyebrow">Roadmap</p>
+                            <ul class="mega-roadmap">
+                                <li><span class="mega-tag mega-tag-live">Live</span> FM · C0 · C1</li>
+                                <li><span class="mega-tag mega-tag-partial">Partial</span> C11</li>
+                                <li><span class="mega-tag mega-tag-next">Next</span> C2 · C3</li>
+                                <li><span class="mega-tag mega-tag-soon">Soon</span> C4–C13 + capstone</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="lg:hidden hidden mt-2 rounded-2xl border border-slate-200/70 bg-white p-3 shadow-soft dark:border-white/10 dark:bg-ink">
+                <ul class="flex flex-col text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <li><a href="#home" class="block px-3 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">Home</a></li>
+
+                    <li>
+                        <button type="button" class="mobile-accordion w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5" data-accordion="m-curr">
+                            <span>Curriculum</span>
+                            <iconify-icon icon="lucide:chevron-down" width="16"></iconify-icon>
+                        </button>
+                        <div id="m-curr" class="mobile-accordion-body hidden pl-3">
+                            <a href="courses.html#/front-matter" class="block px-3 py-1.5 text-sm">FM · Front Matter</a>
+                            <a href="courses.html#/course-0" class="block px-3 py-1.5 text-sm">C0 · Decision Economics</a>
+                            <a href="courses.html#/course-1" class="block px-3 py-1.5 text-sm">C1 · Search Foundations</a>
+                            <a href="courses.html#/course-11" class="block px-3 py-1.5 text-sm">C11 · Measurement (partial)</a>
+                            <a href="#curriculum" class="block px-3 py-1.5 text-sm text-brand-600">Full map →</a>
+                        </div>
+                    </li>
+
+                    <li>
+                        <button type="button" class="mobile-accordion w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5" data-accordion="m-tracks">
+                            <span>Tracks &amp; method</span>
+                            <iconify-icon icon="lucide:chevron-down" width="16"></iconify-icon>
+                        </button>
+                        <div id="m-tracks" class="mobile-accordion-body hidden pl-3">
+                            <a href="#tracks" class="block px-3 py-1.5 text-sm">Methods track</a>
+                            <a href="#tracks" class="block px-3 py-1.5 text-sm">Portfolio track</a>
+                            <a href="#spine" class="block px-3 py-1.5 text-sm">Six-lesson spine</a>
+                        </div>
+                    </li>
+
+                    <li>
+                        <button type="button" class="mobile-accordion w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5" data-accordion="m-res">
+                            <span>Resources</span>
+                            <iconify-icon icon="lucide:chevron-down" width="16"></iconify-icon>
+                        </button>
+                        <div id="m-res" class="mobile-accordion-body hidden pl-3">
+                            <a href="courses.html" class="block px-3 py-1.5 text-sm">Course reader</a>
+                            <a href="courses.html#/course-0" class="block px-3 py-1.5 text-sm">Start with C0</a>
+                            <a href="#roadmap" class="block px-3 py-1.5 text-sm">Roadmap</a>
+                        </div>
+                    </li>
+
+                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">Course reader</a></li>
+                    <li><a href="#about" class="block px-3 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">About</a></li>
+                    <li><a href="#contact" class="block px-3 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-white/5">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Backdrop for mega menu (click-away target) -->
+    <div id="mega-backdrop" class="mega-backdrop" aria-hidden="true"></div>
+
+    <!-- ============== HERO ============== -->
+    <section id="home" class="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
+        <div class="pointer-events-none absolute inset-0 -z-10">
+            <div class="absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-accent/40 blur-3xl"></div>
+            <div class="absolute -top-10 right-0 h-[500px] w-[500px] rounded-full bg-brand-500/40 blur-3xl"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(99,40,255,.12),transparent_60%)]"></div>
+        </div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mx-auto inline-flex items-center gap-3 rounded-xl bg-white shadow-soft px-3 py-2 mb-6 dark:bg-white/5 dark:border dark:border-white/10 animate-fade-up">
+                <span class="inline-flex items-center gap-1 rounded-md bg-brand-500 text-white text-xs font-bold px-2 py-1">v2.0</span>
+                <p class="text-sm text-slate-700 dark:text-slate-200">
+                    HumanIT · <span class="font-bold text-slate-900 dark:text-white">2030B Academy</span> — verified 2026-08
+                </p>
+            </div>
+
+            <h1 class="mx-auto max-w-4xl font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.05] dark:text-white animate-fade-up" style="animation-delay:.1s">
+                SEO, owned audience and publishing —
+                <span class="inline-block bg-brand-500 text-white rounded-lg px-3 align-middle">rebuilt</span>
+                for the answer-engine era.
+            </h1>
+            <p class="mx-auto max-w-2xl mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 animate-fade-up" style="animation-delay:.2s">
+                A thirteen-course curriculum with a rigid six-lesson spine, two clearly separated tracks (methods vs portfolio), and one governing question:
+                <em>why would anyone come back to us if Google disappeared tomorrow?</em>
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3 animate-fade-up" style="animation-delay:.3s">
+                <a href="courses.html" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white px-5 py-3 text-sm font-semibold shadow-soft transition-colors">
+                    Open the course reader
+                    <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                </a>
+                <a href="courses.html#/course-0" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/70 backdrop-blur px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-white">
+                    <iconify-icon icon="lucide:play-circle" width="18"></iconify-icon>
+                    Start with Course 0
+                </a>
+            </div>
+
+            <!-- Hero core visual -->
+            <div class="relative mx-auto mt-16 max-w-4xl">
+                <div class="relative mx-auto aspect-square w-64 sm:w-80 lg:w-96">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-br from-brand-500 to-accent opacity-20 blur-2xl animate-pulse-soft"></div>
+                    <div class="absolute inset-6 rounded-full bg-white shadow-soft border border-slate-200 grid place-items-center dark:bg-white/5 dark:border-white/10">
+                        <div class="grid place-items-center h-32 w-32 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-soft">
+                            <iconify-icon icon="ph:tree-structure-duotone" width="56"></iconify-icon>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 rounded-full border border-dashed border-brand-300/60 animate-spin-slow"></div>
+                    <div class="absolute inset-4 rounded-full border border-dashed border-accent/50 animate-spin-slow" style="animation-direction:reverse;animation-duration:24s"></div>
+
+                    <span class="absolute -top-3 left-6 sm:left-10 inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-soft animate-float dark:bg-white/10 dark:text-white">
+                        <iconify-icon icon="ph:magnifying-glass-duotone" class="text-brand-500"></iconify-icon> Search
+                    </span>
+                    <span class="absolute top-1/2 -left-8 sm:-left-16 -translate-y-1/2 inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-soft animate-float dark:bg-white/10 dark:text-white" style="animation-delay:.6s">
+                        <iconify-icon icon="ph:envelope-simple-open-duotone" class="text-brand-500"></iconify-icon> Newsletter
+                    </span>
+                    <span class="absolute -bottom-3 right-6 sm:right-10 inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-soft animate-float dark:bg-white/10 dark:text-white" style="animation-delay:1.2s">
+                        <iconify-icon icon="ph:currency-dollar-simple-duotone" class="text-brand-500"></iconify-icon> Revenue
+                    </span>
+                    <span class="absolute top-1/2 -right-8 sm:-right-16 -translate-y-1/2 inline-flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-soft animate-float dark:bg-white/10 dark:text-white" style="animation-delay:1.8s">
+                        <iconify-icon icon="ph:shield-check-duotone" class="text-brand-500"></iconify-icon> Kill criteria
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signals strip -->
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-16">
+            <p class="text-center text-sm text-slate-500 dark:text-slate-400">Built for HumanIT operators — cited across 2030B projects</p>
+            <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-slate-400 dark:text-slate-500">
+                <li class="flex items-center gap-2 text-lg font-bold tracking-tight"><iconify-icon icon="ph:tree-structure-duotone" width="22"></iconify-icon> 13 courses</li>
+                <li class="flex items-center gap-2 text-lg font-bold tracking-tight"><iconify-icon icon="ph:list-numbers-duotone" width="22"></iconify-icon> 6-lesson spine</li>
+                <li class="flex items-center gap-2 text-lg font-bold tracking-tight"><iconify-icon icon="ph:ruler-duotone" width="22"></iconify-icon> Rubric-graded</li>
+                <li class="flex items-center gap-2 text-lg font-bold tracking-tight"><iconify-icon icon="ph:hard-drives-duotone" width="22"></iconify-icon> Local-first</li>
+                <li class="flex items-center gap-2 text-lg font-bold tracking-tight"><iconify-icon icon="ph:seal-check-duotone" width="22"></iconify-icon> Verified 2026-08</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============== INTRO STATEMENT ============== -->
+    <section class="bg-slate-50 dark:bg-white/[0.02]">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold leading-snug text-slate-900 dark:text-white text-center sm:text-left">
+                W5D Academy teaches
+                <span class="inline-grid h-10 w-10 mx-2 place-items-center rounded-full bg-brand-500 text-white align-middle shadow-soft"><iconify-icon icon="ph:magnifying-glass-duotone"></iconify-icon></span>
+                Search,
+                <span class="inline-grid h-10 w-10 mx-2 place-items-center rounded-full bg-brand-500 text-white align-middle shadow-soft"><iconify-icon icon="ph:envelope-simple-open-duotone"></iconify-icon></span>
+                Owned Audience,
+                <span class="inline-grid h-10 w-10 mx-2 place-items-center rounded-full bg-brand-500 text-white align-middle shadow-soft"><iconify-icon icon="ph:pen-nib-duotone"></iconify-icon></span>
+                Publishing
+                and
+                <span class="inline-grid h-10 w-10 mx-2 place-items-center rounded-full bg-brand-500 text-white align-middle shadow-soft"><iconify-icon icon="ph:shield-check-duotone"></iconify-icon></span>
+                Decision discipline — all for the HumanIT · 2030B portfolio.
+            </h2>
+        </div>
+    </section>
+
+    <!-- ============== CURRICULUM MAP ============== -->
+    <section id="curriculum" class="py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 text-brand-700 px-3 py-1 text-xs font-semibold dark:text-brand-300">
+                    <iconify-icon icon="lets-icons:check-fill"></iconify-icon> Curriculum · v2.0
+                </span>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Fourteen sections. One rigid spine. Two clean tracks.</h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-300">Front Matter plus thirteen courses, each shaped by the same six-lesson pattern so learners always know where they are.</p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+
+                <a href="courses.html#/front-matter" class="curriculum-card">
+                    <div class="cc-head"><span class="cc-code cc-foundation">FM</span><span class="cc-status cc-live">Live</span></div>
+                    <h3 class="cc-title">Front Matter</h3>
+                    <p class="cc-sub">Why this version exists, governing question, standing rules, curriculum map, portfolio bet, risk register.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 2h · foundation</p>
+                </a>
+
+                <a href="courses.html#/course-0" class="curriculum-card">
+                    <div class="cc-head"><span class="cc-code cc-portfolio">C0</span><span class="cc-status cc-live">Live</span></div>
+                    <h3 class="cc-title">Decision Economics &amp; Kill Criteria</h3>
+                    <p class="cc-sub">Before any SEO — cost model, runway, kill triggers, platform risk, defensible go / narrow / no-go decision.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 8h · portfolio</p>
+                </a>
+
+                <a href="courses.html#/course-1" class="curriculum-card">
+                    <div class="cc-head"><span class="cc-code cc-methods">C1</span><span class="cc-status cc-live">Live</span></div>
+                    <h3 class="cc-title">Search Foundations · Answer-Engine Era</h3>
+                    <p class="cc-sub">Crawl → index → rank → retrieve → synthesize → present. Zero-click reality, intent, citation-worthiness.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 12h · methods</p>
+                </a>
+
+                <a href="courses.html#/course-2" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-portfolio">C2</span><span class="cc-status cc-soon">Next</span></div>
+                    <h3 class="cc-title">Niche Selection &amp; Displacement Analysis</h3>
+                    <p class="cc-sub">Score commercial value against absorption risk, incumbent authority and reviewer availability.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 14h · portfolio</p>
+                </a>
+
+                <a href="courses.html#/course-3" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-portfolio">C3</span><span class="cc-status cc-soon">Next</span></div>
+                    <h3 class="cc-title">Owned Audience First</h3>
+                    <p class="cc-sub">Newsletter as product, website as funnel. Retention promoted from C10 to C3 for a reason.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 12h · portfolio</p>
+                </a>
+
+                <a href="courses.html#/course-4" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-portfolio">C4</span><span class="cc-status cc-planned">Planned</span></div>
+                    <h3 class="cc-title">Architecture, Cloudflare, Legal</h3>
+                    <p class="cc-sub">Origin certs, HSTS, Cloudflare Rules, plus the legal questions to bring to counsel before you build.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 16h · portfolio</p>
+                </a>
+
+                <a href="courses.html#/course-5" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-methods">C5</span><span class="cc-status cc-planned">Planned</span></div>
+                    <h3 class="cc-title">Technical SEO &amp; Performance</h3>
+                    <p class="cc-sub">Crawl budget, Core Web Vitals, structured data, extractability for retrieval.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 14h · methods</p>
+                </a>
+
+                <a href="courses.html#/course-6" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-portfolio">C6</span><span class="cc-status cc-planned">Planned</span></div>
+                    <h3 class="cc-title">Answer-Engine Visibility &amp; Citation</h3>
+                    <p class="cc-sub">How retrieval differs from ranking. Structuring for extraction and attribution across AI surfaces.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 12h · portfolio</p>
+                </a>
+
+                <a href="courses.html#/course-7" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-methods">C7</span><span class="cc-status cc-planned">Planned</span></div>
+                    <h3 class="cc-title">Content, E-E-A-T &amp; Editorial Economics</h3>
+                    <p class="cc-sub">Cost per brief, per draft, per review. Reviewer recruitment SOP. Publishing economics that close.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 18h · methods</p>
+                </a>
+
+                <a href="courses.html#/course-8" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-methods">C8</span><span class="cc-status cc-planned">Planned</span></div>
+                    <h3 class="cc-title">On-Page SEO &amp; Conversion</h3>
+                    <p class="cc-sub">Turn arriving readers into subscribers and buyers — without dark patterns.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 14h · methods</p>
+                </a>
+
+                <a href="courses.html#/course-9" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-methods">C9</span><span class="cc-status cc-planned">Planned</span></div>
+                    <h3 class="cc-title">Automation, APIs &amp; Cloudflare Engineering</h3>
+                    <p class="cc-sub">The operational layer — safely, with secrets management and rollback discipline.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 16h · methods</p>
+                </a>
+
+                <a href="courses.html#/course-10" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-portfolio">C10</span><span class="cc-status cc-planned">Planned</span></div>
+                    <h3 class="cc-title">Authority, Links &amp; Digital PR</h3>
+                    <p class="cc-sub">Linkable assets, journalist relationships, and the failure conditions that kill outreach programs.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 14h · portfolio</p>
+                </a>
+
+                <a href="courses.html#/course-11" class="curriculum-card cc-partial">
+                    <div class="cc-head"><span class="cc-code cc-methods">C11</span><span class="cc-status cc-partial">Partial</span></div>
+                    <h3 class="cc-title">Measurement &amp; Decision Loops</h3>
+                    <p class="cc-sub">Lessons 11.5, 11.6 + final project available. Lessons 11.1–11.4 pending delivery.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 14h · methods</p>
+                </a>
+
+                <a href="courses.html#/course-12" class="curriculum-card cc-roadmap">
+                    <div class="cc-head"><span class="cc-code cc-portfolio">C12</span><span class="cc-status cc-planned">Planned</span></div>
+                    <h3 class="cc-title">Monetization, Concentration &amp; Pruning</h3>
+                    <p class="cc-sub">Concentration ceilings, revenue diversification, and the month-9 portfolio pruning gate.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 14h · portfolio</p>
+                </a>
+
+                <a href="courses.html#/course-13" class="curriculum-card cc-capstone">
+                    <div class="cc-head"><span class="cc-code cc-portfolio">C13</span><span class="cc-status cc-capstone">Capstone</span></div>
+                    <h3 class="cc-title">Launch Three Sites</h3>
+                    <p class="cc-sub">Six to eighteen months of operation, enforced kill reviews, and a portfolio you can defend.</p>
+                    <p class="cc-meta"><iconify-icon icon="ph:clock-duotone"></iconify-icon> 100h · capstone</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== TRACKS & METHOD ============== -->
+    <section id="tracks" class="bg-slate-50 py-20 sm:py-28 dark:bg-white/[0.02]">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 text-brand-700 px-3 py-1 text-xs font-semibold dark:text-brand-300">
+                    <iconify-icon icon="lets-icons:check-fill"></iconify-icon> Structure
+                </span>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Two tracks, deliberately separated. One spine, repeated.</h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-300">Reusable technique and business decisions have different half-lives. Mixing them into a single "SEO course" is why most curricula age badly.</p>
+            </div>
+
+            <div class="mt-10 grid gap-6 lg:grid-cols-3">
+                <!-- Methods -->
+                <div class="rounded-2xl bg-white p-6 sm:p-8 shadow-soft border border-slate-100 dark:bg-white/[0.03] dark:border-white/10">
+                    <span class="mega-dot mega-dot-methods inline-block"></span>
+                    <h3 class="mt-3 font-display text-xl font-extrabold text-slate-900 dark:text-white">Methods track</h3>
+                    <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">Reusable technique that survives platform change: search foundations, technical SEO, content economics, measurement.</p>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500"></iconify-icon> C1 · Search Foundations</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500"></iconify-icon> C5 · Technical SEO</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500"></iconify-icon> C7 · Content &amp; E-E-A-T</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500"></iconify-icon> C8 · On-page &amp; conversion</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500"></iconify-icon> C9 · Automation &amp; APIs</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500"></iconify-icon> C11 · Measurement loops</li>
+                    </ul>
+                </div>
+
+                <!-- Portfolio -->
+                <div class="rounded-2xl bg-brand-500 p-6 sm:p-8 shadow-soft text-white">
+                    <span class="mega-dot mega-dot-portfolio inline-block"></span>
+                    <h3 class="mt-3 font-display text-xl font-extrabold">Portfolio track</h3>
+                    <p class="mt-2 text-brand-100 text-sm">Business decisions with real money at risk: what niche, what audience, what monetization, when to kill.</p>
+                    <ul class="mt-4 space-y-2 text-sm text-brand-50">
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill"></iconify-icon> C0 · Decision economics</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill"></iconify-icon> C2 · Niche selection</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill"></iconify-icon> C3 · Owned audience</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill"></iconify-icon> C4 · Architecture &amp; legal</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill"></iconify-icon> C6 · Answer-engine visibility</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill"></iconify-icon> C10 · Authority &amp; PR</li>
+                        <li class="flex items-center gap-2"><iconify-icon icon="lets-icons:check-fill"></iconify-icon> C12 · Monetization &amp; pruning</li>
+                    </ul>
+                </div>
+
+                <!-- Six-lesson spine -->
+                <div id="spine" class="rounded-2xl bg-white p-6 sm:p-8 shadow-soft border border-slate-100 dark:bg-white/[0.03] dark:border-white/10">
+                    <span class="mega-dot mega-dot-foundation inline-block"></span>
+                    <h3 class="mt-3 font-display text-xl font-extrabold text-slate-900 dark:text-white">The six-lesson spine</h3>
+                    <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm">Every course. Every time. No recall quizzes.</p>
+                    <ol class="mt-4 space-y-2 text-sm">
+                        <li class="flex items-center gap-3"><span class="mega-num">1</span> What is it</li>
+                        <li class="flex items-center gap-3"><span class="mega-num">2</span> Why it matters</li>
+                        <li class="flex items-center gap-3"><span class="mega-num">3</span> How to do it</li>
+                        <li class="flex items-center gap-3"><span class="mega-num">4</span> Lab</li>
+                        <li class="flex items-center gap-3"><span class="mega-num">5</span> Common mistakes</li>
+                        <li class="flex items-center gap-3"><span class="mega-num">6</span> Scenario assessment (rubric)</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== HOW IT WORKS (tabs) ============== -->
+    <section id="workflow" class="py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 text-brand-700 px-3 py-1 text-xs font-semibold dark:text-brand-300">
+                    <iconify-icon icon="lets-icons:check-fill"></iconify-icon> How it works
+                </span>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">A reader designed to be read — and to survive the reader</h2>
+            </div>
+
+            <div class="mt-10">
+                <div role="tablist" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                    <button role="tab" data-tab="tree" class="tab-btn group text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:border-brand-300 transition-colors dark:bg-white/[0.03] dark:border-white/10">
+                        <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-300 mb-4">
+                            <iconify-icon icon="ph:tree-structure-duotone" width="20"></iconify-icon>
+                        </span>
+                        <span class="block font-display font-bold text-slate-900 dark:text-white">Course tree</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">Every course, every lesson — collapsible, searchable.</span>
+                    </button>
+                    <button role="tab" data-tab="progress" class="tab-btn group text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:border-brand-300 transition-colors dark:bg-white/[0.03] dark:border-white/10">
+                        <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-300 mb-4">
+                            <iconify-icon icon="ph:check-circle-duotone" width="20"></iconify-icon>
+                        </span>
+                        <span class="block font-display font-bold text-slate-900 dark:text-white">Progress &amp; resume</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">Marks complete, remembers where you were.</span>
+                    </button>
+                    <button role="tab" data-tab="notes" class="tab-btn group text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:border-brand-300 transition-colors dark:bg-white/[0.03] dark:border-white/10">
+                        <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-300 mb-4">
+                            <iconify-icon icon="ph:pen-nib-duotone" width="20"></iconify-icon>
+                        </span>
+                        <span class="block font-display font-bold text-slate-900 dark:text-white">Bookmarks &amp; notes</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">Per-lesson notepad, saved as you type.</span>
+                    </button>
+                    <button role="tab" data-tab="local" class="tab-btn group text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:border-brand-300 transition-colors dark:bg-white/[0.03] dark:border-white/10">
+                        <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-300 mb-4">
+                            <iconify-icon icon="ph:hard-drives-duotone" width="20"></iconify-icon>
+                        </span>
+                        <span class="block font-display font-bold text-slate-900 dark:text-white">Local-first</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">IndexedDB · export / import · nothing leaves the browser.</span>
+                    </button>
+                </div>
+
+                <div class="mt-6 rounded-3xl bg-brand-50 p-6 sm:p-10 dark:bg-brand-500/10">
+                    <div class="tab-panel grid lg:grid-cols-2 gap-8 items-center" data-panel="tree">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Navigate a real curriculum, not a playlist</h3>
+                            <p class="mt-3 text-slate-600 dark:text-slate-200">The reader shows fourteen sections at a glance — Front Matter plus thirteen courses — with the six-lesson spine expanded per course, tracks colour-coded, and status labels for what's live vs on the roadmap.</p>
+                            <p class="mt-3 text-slate-600 dark:text-slate-200">Search filters lessons across every course, not just the current one.</p>
+                            <a href="courses.html" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white px-5 py-3 text-sm font-semibold shadow-soft transition-colors">Open the reader</a>
+                        </div>
+                        <div class="rounded-2xl bg-white p-5 shadow-soft border border-slate-200 dark:bg-white/[0.06] dark:border-white/10 font-mono text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-6">
+                            <div><iconify-icon icon="lucide:folder-tree" class="text-brand-500"></iconify-icon> W5D Academy</div>
+                            <div class="pl-4"><span class="text-slate-400">▾</span> FM · Front Matter</div>
+                            <div class="pl-4"><span class="text-slate-400">▾</span> C0 · Decision Economics</div>
+                            <div class="pl-8 text-brand-600">● 0.1 What business is this actually</div>
+                            <div class="pl-8">○ 0.2 What does a page actually cost</div>
+                            <div class="pl-8">○ 0.3 Time to revenue…</div>
+                            <div class="pl-4"><span class="text-slate-400">▸</span> C1 · Search Foundations</div>
+                            <div class="pl-4 text-slate-400"><span>▸</span> C2 · Niche Selection <em>(roadmap)</em></div>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel hidden grid lg:grid-cols-2 gap-8 items-center" data-panel="progress">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Continue where you stopped</h3>
+                            <p class="mt-3 text-slate-600 dark:text-slate-200">The reader remembers your last lesson and shows a "Continue" banner. Mark-complete states are stored per-lesson so long courses stay legible.</p>
+                            <a href="courses.html" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white px-5 py-3 text-sm font-semibold shadow-soft transition-colors">Resume reading</a>
+                        </div>
+                        <div class="rounded-2xl bg-white p-5 shadow-soft border border-slate-200 dark:bg-white/[0.06] dark:border-white/10">
+                            <p class="text-xs uppercase tracking-wider text-slate-400">Continue</p>
+                            <p class="mt-1 font-display font-bold text-slate-900 dark:text-white">C1 · 1.4 Intent and format-matching</p>
+                            <div class="mt-4 h-2 rounded bg-slate-100 dark:bg-white/10 overflow-hidden">
+                                <div class="h-full rounded bg-brand-500" style="width: 38%"></div>
+                            </div>
+                            <p class="mt-2 text-xs text-slate-500">7 of 18 lessons complete across FM · C0 · C1</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel hidden grid lg:grid-cols-2 gap-8 items-center" data-panel="notes">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">A notepad per lesson — because you'll want one</h3>
+                            <p class="mt-3 text-slate-600 dark:text-slate-200">The rubric-graded scenarios reward written thinking. Every lesson has a notes side panel that saves as you type (debounced to 400 ms) and a bookmarks index across every course.</p>
+                            <a href="courses.html" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white px-5 py-3 text-sm font-semibold shadow-soft transition-colors">Try the reader</a>
+                        </div>
+                        <div class="rounded-2xl bg-white p-5 shadow-soft border border-slate-200 dark:bg-white/[0.06] dark:border-white/10">
+                            <p class="text-xs uppercase tracking-wider text-brand-500">Notes for C0 · 0.4</p>
+                            <p class="mt-2 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">Kill trigger #1: if CAC/LTV &gt; 0.6 for 8 weeks, freeze acquisition and reprice the offer. Add reviewer-availability audit as a monthly gate…</p>
+                            <p class="mt-3 text-xs text-emerald-500">● Saved locally</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel hidden grid lg:grid-cols-2 gap-8 items-center" data-panel="local">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Local-first, always exportable</h3>
+                            <p class="mt-3 text-slate-600 dark:text-slate-200">Progress, bookmarks and notes live in IndexedDB on your device. Export the whole state as JSON at any time. Import it on another machine. Wipe it in one click.</p>
+                            <a href="courses.html" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white px-5 py-3 text-sm font-semibold shadow-soft transition-colors">Open the reader</a>
+                        </div>
+                        <pre class="rounded-2xl bg-ink text-slate-100 p-5 text-xs leading-relaxed overflow-x-auto shadow-soft"><code><span class="text-pink-400">const</span> db = <span class="text-pink-400">await</span> W5DDB.<span class="text-emerald-300">open</span>();
+<span class="text-pink-400">await</span> db.<span class="text-emerald-300">setProgress</span>(<span class="text-amber-300">'course-0'</span>, <span class="text-amber-300">'c0-l4'</span>, <span class="text-amber-300">'done'</span>);
+<span class="text-pink-400">const</span> json = <span class="text-pink-400">await</span> db.<span class="text-emerald-300">exportAll</span>();
+<span class="text-slate-500">// { progress: {...}, bookmarks: [...], notes: {...} }</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== FEATURED COURSE ============== -->
+    <section id="about" class="bg-slate-50 py-20 sm:py-28 dark:bg-white/[0.02]">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 text-brand-700 px-3 py-1 text-xs font-semibold dark:text-brand-300">
+                    <iconify-icon icon="lets-icons:check-fill"></iconify-icon> Featured · Course 0
+                </span>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Decision Economics &amp; Kill Criteria</h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-300">Course 0 sits before every SEO decision. If it fails, no downstream course can save the portfolio.</p>
+            </div>
+
+            <div class="mt-12 rounded-3xl bg-white p-6 sm:p-10 lg:p-14 shadow-soft border border-slate-100 dark:bg-white/[0.03] dark:border-white/10">
+                <div class="grid lg:grid-cols-2 gap-10 items-start">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="aspect-square rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 grid place-items-center text-white p-4 text-center">
+                            <div><iconify-icon icon="ph:calculator-duotone" width="56"></iconify-icon><p class="mt-2 text-sm font-semibold">Cost model</p></div>
+                        </div>
+                        <div class="aspect-square rounded-2xl bg-slate-100 grid place-items-center text-brand-500 p-4 text-center dark:bg-white/[0.05]">
+                            <div><iconify-icon icon="ph:hourglass-duotone" width="56"></iconify-icon><p class="mt-2 text-sm font-semibold text-brand-700 dark:text-brand-200">Runway</p></div>
+                        </div>
+                        <div class="aspect-square rounded-2xl bg-slate-100 grid place-items-center text-brand-500 p-4 text-center dark:bg-white/[0.05]">
+                            <div><iconify-icon icon="ph:skull-duotone" width="56"></iconify-icon><p class="mt-2 text-sm font-semibold text-brand-700 dark:text-brand-200">Kill criteria</p></div>
+                        </div>
+                        <div class="aspect-square rounded-2xl bg-gradient-to-br from-accent to-brand-500 grid place-items-center text-white p-4 text-center">
+                            <div><iconify-icon icon="ph:gavel-duotone" width="56"></iconify-icon><p class="mt-2 text-sm font-semibold">Decision</p></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">What Course 0 makes you produce</h3>
+                        <ul class="mt-6 space-y-3 text-sm text-slate-700 dark:text-slate-200">
+                            <li class="flex gap-3"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500 mt-0.5"></iconify-icon> A cost model that names your unit economics before a single URL exists.</li>
+                            <li class="flex gap-3"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500 mt-0.5"></iconify-icon> A runway calculation calibrated to the time-to-revenue distribution of your niche.</li>
+                            <li class="flex gap-3"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500 mt-0.5"></iconify-icon> Written kill triggers signed <em>before</em> emotional attachment forms.</li>
+                            <li class="flex gap-3"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500 mt-0.5"></iconify-icon> A priced-out view of platform concentration risk.</li>
+                            <li class="flex gap-3"><iconify-icon icon="lets-icons:check-fill" class="text-brand-500 mt-0.5"></iconify-icon> A signed decision memo: go, narrow, or no-go.</li>
+                        </ul>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a href="courses.html#/course-0" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white px-5 py-3 text-sm font-semibold shadow-soft transition-colors">
+                                Start Course 0
+                                <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                            </a>
+                            <a href="courses.html#/front-matter" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:bg-white/5 dark:text-white dark:border-white/10 dark:hover:bg-white/10">
+                                Read Front Matter first
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== ROADMAP ============== -->
+    <section id="roadmap" class="py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 text-brand-700 px-3 py-1 text-xs font-semibold dark:text-brand-300">
+                    <iconify-icon icon="lets-icons:check-fill"></iconify-icon> Publication schedule
+                </span>
+                <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Delivered in staged parts</h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-300">Content is written and shipped in explicit batches so each course is verified against the same standing rules before the next lands.</p>
+            </div>
+
+            <div class="mt-10 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <div class="rounded-2xl bg-white p-6 shadow-soft border border-slate-100 dark:bg-white/[0.03] dark:border-white/10">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-500">● Live</p>
+                    <h3 class="mt-2 font-display font-bold text-slate-900 dark:text-white">Part 1</h3>
+                    <p class="mt-1 text-sm text-slate-500">Front Matter · C0 · C1</p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-300">Foundations of the curriculum: rules, decision economics, search fundamentals.</p>
+                </div>
+                <div class="rounded-2xl bg-white p-6 shadow-soft border border-slate-100 dark:bg-white/[0.03] dark:border-white/10">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-500">● Partial · Next</p>
+                    <h3 class="mt-2 font-display font-bold text-slate-900 dark:text-white">Part 2</h3>
+                    <p class="mt-1 text-sm text-slate-500">C2 · C3 · C11 (tail)</p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-300">Niche selection, owned audience, and the measurement/decision-loop finish from C11.</p>
+                </div>
+                <div class="rounded-2xl bg-white p-6 shadow-soft border border-slate-100 dark:bg-white/[0.03] dark:border-white/10">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">○ Planned</p>
+                    <h3 class="mt-2 font-display font-bold text-slate-900 dark:text-white">Part 3–4</h3>
+                    <p class="mt-1 text-sm text-slate-500">C4 – C10</p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-300">Architecture, technical SEO, answer-engine visibility, content, on-page, automation, authority.</p>
+                </div>
+                <div class="rounded-2xl bg-brand-500 p-6 shadow-soft text-white">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand-100">◆ Capstone</p>
+                    <h3 class="mt-2 font-display font-bold">Part 5</h3>
+                    <p class="mt-1 text-sm text-brand-100">C12 · C13</p>
+                    <p class="mt-4 text-sm text-brand-50">Monetization, portfolio pruning, and the three-site capstone with enforced kill reviews.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== CTA ============== -->
+    <section id="contact" class="pb-20 sm:pb-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-500 to-accent p-10 sm:p-16 text-white">
+                <div class="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-10 h-72 w-72 rounded-full bg-black/10 blur-3xl"></div>
+                <div class="relative grid lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold">Ready to work through the curriculum?</h2>
+                        <p class="mt-3 text-brand-100 max-w-xl">Open the reader, start with Course 0, and let the six-lesson spine do its job. HumanIT operators — get in touch to plug the Academy into your 2030B onboarding.</p>
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <a href="courses.html" class="inline-flex items-center gap-2 rounded-xl bg-white text-brand-700 hover:bg-brand-50 px-5 py-3 text-sm font-semibold shadow-soft">
+                                Open the Academy
+                                <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                            </a>
+                            <a href="courses.html#/course-0" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 px-5 py-3 text-sm font-semibold">
+                                Start with Course 0
+                            </a>
+                        </div>
+                    </div>
+                    <form class="grid gap-3" onsubmit="event.preventDefault(); this.reset(); alert('Thanks — the HumanIT team will follow up shortly.');">
+                        <label class="sr-only" for="email">Work email</label>
+                        <input id="email" type="email" required placeholder="you@humanit.example" class="rounded-xl bg-white/95 text-slate-800 placeholder-slate-400 px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-white/30">
+                        <label class="sr-only" for="dept">Department context</label>
+                        <input id="dept" type="text" placeholder="Department / initiative (optional)" class="rounded-xl bg-white/95 text-slate-800 placeholder-slate-400 px-4 py-3 text-sm focus:outline-none focus:ring-4 focus:ring-white/30">
+                        <button type="submit" class="rounded-xl bg-slate-900 hover:bg-black text-white px-5 py-3 text-sm font-semibold">Request onboarding</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== FOOTER ============== -->
+    <footer class="bg-slate-50 border-t border-slate-200 dark:bg-white/[0.02] dark:border-white/10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid gap-10 lg:grid-cols-5">
+            <div class="lg:col-span-2">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white font-bold">W5</span>
+                    <span class="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">W5D Academy</span>
+                </a>
+                <p class="mt-4 max-w-sm text-sm text-slate-600 dark:text-slate-300">
+                    SEO, owned audience and high-value publishing — rebuilt for the answer-engine era. Built for the HumanIT department, cited across 2030B projects.
+                </p>
+            </div>
+
+            <div>
+                <p class="font-display font-bold text-slate-900 dark:text-white">Curriculum</p>
+                <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                    <li><a href="courses.html#/front-matter" class="hover:text-brand-600">Front Matter</a></li>
+                    <li><a href="courses.html#/course-0" class="hover:text-brand-600">Course 0 · Decisions</a></li>
+                    <li><a href="courses.html#/course-1" class="hover:text-brand-600">Course 1 · Search</a></li>
+                    <li><a href="#curriculum" class="hover:text-brand-600">Full map</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="font-display font-bold text-slate-900 dark:text-white">Structure</p>
+                <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                    <li><a href="#tracks" class="hover:text-brand-600">Methods track</a></li>
+                    <li><a href="#tracks" class="hover:text-brand-600">Portfolio track</a></li>
+                    <li><a href="#spine" class="hover:text-brand-600">Six-lesson spine</a></li>
+                    <li><a href="#roadmap" class="hover:text-brand-600">Roadmap</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="font-display font-bold text-slate-900 dark:text-white">HumanIT · 2030B</p>
+                <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                    <li><a href="courses.html" class="hover:text-brand-600">Course reader</a></li>
+                    <li><a href="#about" class="hover:text-brand-600">About the Academy</a></li>
+                    <li><a href="#contact" class="hover:text-brand-600">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-slate-200 dark:border-white/10">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <p>© <span id="year"></span> W5D — HumanIT department · 2030B programme. Curriculum v2.0 · verified 2026-08.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hover:text-brand-600">Privacy</a>
+                    <a href="#" class="hover:text-brand-600">Terms</a>
+                    <a href="#" class="hover:text-brand-600">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="back-to-top" aria-label="Back to top" class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 place-items-center rounded-full bg-brand-500 text-white shadow-soft hover:bg-brand-600">
+        <iconify-icon icon="lucide:arrow-up" width="18"></iconify-icon>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<article>
+    <p class="verified">Course 1 · Methods track · 12 hours · Prerequisite: Course 0</p>
+    <h1>Course 1 — Search Foundations in the Answer-Engine Era</h1>
+    <p class="lead">The foundational course, rebuilt. You will learn how search actually works in 2026 — including the retrieval and synthesis layers that now sit between a query and your page — what a results page contains, what happens when the engine answers instead of routing, how to read intent, what makes a page worth citing, and how to value traffic honestly.</p>
+
+    <section class="lesson" id="description">
+        <h2>Course description</h2>
+        <p>The old Course 1 taught crawl, index, rank as the complete model and listed AI summaries as one SERP feature among fourteen. That inversion is the single most consequential error in the original curriculum, because everything downstream inherited it.</p>
+
+        <h4>Skill level</h4>
+        <p>Beginner. Course 0 required.</p>
+
+        <h4>Learning outcomes</h4>
+        <p>You will be able to describe the full pipeline from query to answer including retrieval and synthesis, read a modern results page and identify which surfaces you can influence, distinguish content that survives synthesis from content that gets absorbed, classify intent and match format, evaluate a page's citation-worthiness, and score a keyword on both commercial value and displacement risk.</p>
+
+        <h4>Falsifiability condition</h4>
+        <p>This course claims that non-substitutable content formats retain click value while definitional content loses it. That is falsifiable: if your definitional pages hold click-through rates comparable to your tools and data pages over twelve months, the course's central premise is wrong for your niche and you should reweight toward whatever is actually working.</p>
+
+        <h4>Tools</h4>
+        <p>Google Search. Google Search Console including the generative-AI performance reports. Google Trends. A spreadsheet. A screenshot tool.</p>
+    </section>
+
+    <!-- =============== Lesson 1.1 =============== -->
+    <section class="lesson" id="lesson-1">
+        <h2>Lesson 1.1 — What a search engine now is</h2>
+
+        <h3>What is it</h3>
+        <p>The classical model has three stages. Crawling, where automated agents discover pages by following links and reading sitemaps. Indexing, where discovered pages are parsed, understood, and stored. Ranking, where indexed pages are ordered for a given query.</p>
+        <p>That model is still true and still necessary. It is no longer sufficient, because two stages now sit after it.</p>
+
+        <div class="callout">
+            <iconify-icon icon="lucide:search"></iconify-icon>
+            <div>
+                <h4>Retrieval</h4>
+                <p>For queries that trigger generative features, the system selects a working set of sources from the index to ground its answer. Selection here is related to ranking but not identical to it; a page can rank well and not be retrieved, or be retrieved without ranking in the top positions.</p>
+            </div>
+        </div>
+
+        <div class="callout">
+            <iconify-icon icon="lucide:sparkles"></iconify-icon>
+            <div>
+                <h4>Synthesis</h4>
+                <p>The system composes an answer from the retrieved sources, optionally citing some of them, and presents that answer above or instead of the traditional list.</p>
+            </div>
+        </div>
+
+        <p>So the full pipeline is: <strong>crawl → index → rank → retrieve → synthesize → present</strong>.</p>
+        <p>Every stage is a gate. Failing any one of them makes the later ones irrelevant. And critically: <strong>your page can pass all of stages one through four and still receive no visitor</strong>, because synthesis satisfied the user. That failure mode did not exist in the classical model, and no amount of traditional optimization addresses it.</p>
+
+        <h3>Why it matters</h3>
+        <p>If you hold the three-stage model, you will optimize for ranking, achieve it, watch impressions rise, watch clicks stay flat, and have no framework for understanding why. This is the most common form of confusion among practitioners in 2026 and it is entirely a modeling problem.</p>
+        <p>The five-stage model tells you where to intervene. Ranking work still matters — you generally cannot be retrieved if you cannot be found. But it is now necessary rather than sufficient, and the incremental returns have moved to the retrieval and synthesis stages, plus to the entirely separate strategy of not depending on the pipeline at all.</p>
+        <p>Google shipped generative-AI performance reporting in Search Console around June 2026, which means the retrieval and synthesis stages are now partially measurable rather than purely inferential. <span class="verified">verified: 2026-08</span> — check the current report's exact fields and limitations before building process around it.</p>
+
+        <h3>How to do it</h3>
+        <ol>
+            <li>Pick a definitional query in your niche. Something like "what is general liability insurance."</li>
+            <li>Record what appears first. Is it a synthesized answer? Does it cite sources? Which ones?</li>
+            <li>Note whether you would need to click anything to have your question answered.</li>
+            <li>Repeat with a comparison query: "best business bank accounts for LLCs."</li>
+            <li>Repeat with a tool query: "business loan payment calculator."</li>
+            <li>Repeat with a dated query: "SBA loan rates this month."</li>
+            <li>Tabulate: which of the four had answers that fully satisfied without a click?</li>
+        </ol>
+        <p>You will observe a pattern. Definitional queries get absorbed. Comparison queries partially resist. Tool and dated queries resist most, because the user needs to <em>do</em> something or needs a figure the model cannot vouch for.</p>
+        <p>That pattern is the strategic core of this entire academy.</p>
+
+        <h3>Lab 1.1 — Pipeline audit</h3>
+        <p>Take twelve queries from your niche: four definitional, four comparison, two tool-seeking, two dated. For each, record which surfaces appear, whether a synthesized answer is present, which sources are cited, whether the answer suffices, and your judgment of remaining click value on a one-to-five scale. Screenshot each, filed by query with the date in the filename.</p>
+        <p>Deliverable: a twelve-row table plus a one-paragraph conclusion about which content types remain worth building in your niche.</p>
+
+        <h3>Common mistakes</h3>
+        <p>Assuming the pipeline behaves uniformly across query types — it does not, and the variance is where your strategy lives. Assuming a citation equals a click; it does not, though it correlates. Assuming you cannot influence retrieval; you can, through clarity, structure, extractability, and being the primary source for a claim. Concluding that search is over and giving up — the opportunity moved, it did not vanish.</p>
+
+        <h3>Scenario assessment 1.1</h3>
+        <blockquote><p>Search Console, ninety days: impressions up 34%, clicks down 11%, average position improved from 22 to 14. Your generative-AI report shows your pages appearing in AI surfaces on 40% of impressions. Nearly all your content is definitional explainers.</p>
+        <p>Diagnose what is happening at each pipeline stage. What do you change?</p></blockquote>
+
+        <div class="rubric">
+            <h4>Rubric</h4>
+            <p>A strong answer walks the stages: crawl and index are healthy (impressions rising), ranking is improving (position 22→14), retrieval is working (40% AI-surface presence), and the failure is at synthesis-to-click — users are being satisfied by the summary. It identifies that this is not a technical problem, not a quality problem, and not fixable by better ranking, which means the standard remedies will all fail. The correct change is at the portfolio level: shift content mix toward formats that require the user to arrive — calculators, proprietary data, dated trackers, genuinely tested comparisons — and simultaneously build owned-channel capture on the existing traffic, because the definitional pages still have residual click volume that should be converted to subscribers while it exists. The strongest answers note that the improving position is genuinely good news for retrieval purposes and should not be abandoned; the pages are working, just not as click generators. A weak answer prescribes more content, better titles, or a technical audit — all of which address stages that are already functioning.</p>
+        </div>
+    </section>
+
+    <!-- =============== Lesson 1.2 =============== -->
+    <section class="lesson" id="lesson-2">
+        <h2>Lesson 1.2 — What a results page now contains</h2>
+
+        <h3>What is it</h3>
+        <p>A modern results page is a composite. Depending on query, device, location, and account state, it may contain a synthesized AI answer with or without citations, a link into a conversational AI mode, paid advertisements, a featured snippet, People Also Ask, a knowledge panel, a local pack, video and image blocks, shopping units, forum and social results, news carousels, and — usually below all of that — the traditional organic list.</p>
+        <p>Two structural facts matter. First, the organic list has been pushed progressively further down. Second, the units above it are not all influenceable by the same means, and some are not influenceable at all.</p>
+
+        <h3>Why it matters</h3>
+        <p>"Ranking number one" is now an incomplete goal. Number one below a synthesized answer, four ads, and a People Also Ask block is a different position than number one was in 2018, in terms of actual visibility and click share.</p>
+        <p>Practically, you need to know for any target query which surfaces are present, which of those you can compete for, and what click volume remains after the surfaces above you have taken their share.</p>
+
+        <h3>How to do it</h3>
+        <p>For each priority query, build a surface map:</p>
+
+<pre><code>Query:
+Date checked:
+Device:
+Surfaces present, in visual order:
+  [ ] AI synthesized answer — cited sources:
+  [ ] AI mode entry point
+  [ ] Paid ads — count:
+  [ ] Featured snippet — source:
+  [ ] People Also Ask — questions:
+  [ ] Knowledge panel
+  [ ] Local pack
+  [ ] Video / image block
+  [ ] Shopping
+  [ ] Forum / social results
+  [ ] News
+  [ ] Organic list — first result position on screen:
+Surfaces I can realistically compete for:
+Estimated residual click value: 1–5
+Screenshot: [filename]
+</code></pre>
+        <p>Do this on mobile as well as desktop. Mobile results pages are more crowded and mobile is likely the majority of your traffic.</p>
+
+        <h3>Lab 1.2 — Surface maps for your top twenty queries</h3>
+        <p>Twenty surface maps, mobile and desktop, screenshotted and dated. Then rank the twenty by residual click value and mark the bottom quartile as deprioritized regardless of their search volume or cost-per-click.</p>
+        <p>This lab will probably kill several keywords you were excited about. That is the point — it kills them now, before you have spent three hundred dollars writing for them.</p>
+
+        <h3>Common mistakes</h3>
+        <p>Auditing on desktop only. Auditing once and treating it as permanent — re-audit priority queries quarterly. Ignoring forum results, which when present indicate the engine is favoring genuine experience over polished content and is a strong signal about what to build. Chasing high-volume queries whose surface map shows no residual click value.</p>
+
+        <h3>Scenario assessment 1.2</h3>
+        <blockquote><p>Two candidate queries. Query A: 22,000 monthly searches, $14 CPC, surface map shows synthesized answer citing three sources, four ads, People Also Ask, then organic. Query B: 700 monthly searches, $11 CPC, surface map shows two ads, one forum thread, then organic — no synthesized answer.</p>
+        <p>Which do you build for, and what do you build?</p></blockquote>
+
+        <div class="rubric">
+            <h4>Rubric</h4>
+            <p>A strong answer selects B for immediate build despite thirty times less volume, reasoning that residual click value on A is severely compressed while B's clean surface map means a well-executed page can capture most of the available clicks. It notes the forum thread on B as a valuable signal — the engine is surfacing lived experience because polished content is not adequately answering, which tells you what to write and suggests low competitive difficulty. On A, the correct move is not abandonment but reformatting: pursue it with a tool, a proprietary data asset, or a genuinely tested comparison rather than an explainer, and treat citation in the synthesized answer as a brand-visibility objective rather than a traffic objective. The strongest answers observe that CPC being similar across a thirty-fold volume difference is itself informative — B's traffic is likely higher-intent. A weak answer picks A on volume, or picks B without specifying what format the forum signal implies.</p>
+        </div>
+    </section>
+
+    <!-- =============== Lesson 1.3 =============== -->
+    <section class="lesson" id="lesson-3">
+        <h2>Lesson 1.3 — What zero-click means and what survives it</h2>
+
+        <h3>What is it</h3>
+        <p>A zero-click search is one where the user's need is met on the results page and no site is visited. Zero-click behavior is not new — weather, unit conversions, and simple facts have been answered in-page for years — but the range of queries it now covers has expanded dramatically to include most definitional and procedural informational search.</p>
+        <p>The strategic question is not how to prevent this. You cannot. The question is which content types retain click value, and why.</p>
+
+        <h3>Why it matters</h3>
+        <p>This single distinction determines your content plan, your budget allocation, and whether your business works.</p>
+
+        <div class="callout callout-danger">
+            <iconify-icon icon="lucide:alert-octagon"></iconify-icon>
+            <div>
+                <h4>High absorption risk</h4>
+                <p>Definitions. "What is X." Simple procedures. Term comparisons that reduce to a table of attributes. Aggregated statistics without a proprietary source. Generic listicles. Anything whose value is the <em>information itself</em>, cleanly stated and freely available elsewhere.</p>
+            </div>
+        </div>
+
+        <div class="callout callout-success">
+            <iconify-icon icon="lucide:shield-check"></iconify-icon>
+            <div>
+                <h4>Low absorption risk</h4>
+                <p>Interactive tools where the user must input their own numbers. Proprietary data that exists nowhere else and must be attributed. Dated or continuously updated figures where recency has value and staleness has cost. First-hand testing with original evidence. Documents the user needs to download and possess. Community and lived experience. Anything requiring the user to <em>do</em> something, or where the user needs to verify the source themselves before relying on it.</p>
+            </div>
+        </div>
+
+        <p>The pattern underneath: synthesis substitutes well for <em>stating information</em> and substitutes poorly for <em>performing a function</em>, <em>vouching for a figure</em>, or <em>being the origin of a claim</em>.</p>
+
+        <h3>How to do it</h3>
+        <p>Score every planned page on absorption risk before you commission it.</p>
+
+<pre><code>Absorption risk score (higher = more at risk)
+
++3  Value is a definition or explanation
++2  All information is available on other public pages
++2  No interaction, download, or input required
++2  No proprietary data
++1  No dated element
++1  No first-hand testing
+−3  Requires user input to produce a result
+−3  Contains data that originates with you
+−2  Requires download or possession
+−2  Contains a figure whose accuracy depends on recency
+−2  Documents testing you personally performed
+
+Score ≥ 5   → do not build, or rebuild in another format
+Score 1–4   → build only if it supports a cluster
+Score ≤ 0   → build; this is your priority tier
+</code></pre>
+
+        <p>Then set portfolio ratios. Recommended for a new site in 2026:</p>
+<pre><code>Tools and interactive          30%
+Proprietary and dated data     20%
+Tested comparison / money      30%
+Informational support          20%
+</code></pre>
+        <p>The original plan inverted this, with roughly sixty percent informational. That ratio was correct in 2019 and is close to the worst possible allocation now.</p>
+
+        <h3>Lab 1.3 — Absorption scoring and reallocation</h3>
+        <p>Score every page in your planned content list. Sort descending. Cut or reformat everything scoring five or above. Recompute your ratio mix. Report the before-and-after distribution and the number of pages eliminated.</p>
+        <p>Most students eliminate between a third and half of their planned pages here. That is a large budget saving discovered before spending, which is what Course 0 was for.</p>
+
+        <h3>Common mistakes</h3>
+        <p>Assuming a long explainer resists absorption better than a short one — length is irrelevant to substitutability. Believing a calculator is safe when its output is a single well-known formula the engine can compute inline; the resistance comes from personalization, saved state, and downloadable output, not from the arithmetic. Treating "we cited sources" as proprietary data. Abandoning informational content entirely — you still need some for topical coherence and for retrieval eligibility. Building tools nobody needs simply because tools score well.</p>
+
+        <h3>Scenario assessment 1.3</h3>
+        <blockquote><p>A planned page: "HSA vs FSA: Complete Comparison Guide." 3,000 words, comparison table, FAQ, expert-reviewed, well-sourced. Target query has 18,000 monthly searches. The surface map shows a synthesized answer that already contains an accurate comparison table.</p>
+        <p>Score it. Then rebuild it into something worth publishing.</p></blockquote>
+
+        <div class="rubric">
+            <h4>Rubric</h4>
+            <p>A strong answer scores it high-risk — roughly +3 definitional, +2 publicly available, +2 no interaction, +2 no proprietary data, +1 dated element arguably present via contribution limits, +1 no testing, giving a score around 9 to 11 — and concludes it should not be built as specified regardless of its quality, because quality is not the variable that determines absorption. The rebuild must change the format, not improve the writing. Credible rebuilds: a decision tool taking income, tax bracket, expected medical spend, employer offer, and family status as inputs and producing a personalized recommendation with a downloadable summary; a dated limits-and-rules tracker whose value is verified recency; or a survey of actual account holders producing proprietary data on real-world usage. The strongest answers note that the informational comparison should still exist as a short supporting page for cluster coherence and retrieval eligibility, but should be cheap and not carry budget expectations. A weak answer suggests making the guide more comprehensive, adding more expert review, or targeting a longer-tail variant — all of which leave the substitutability unchanged.</p>
+        </div>
+    </section>
+
+    <!-- =============== Lesson 1.4 =============== -->
+    <section class="lesson" id="lesson-4">
+        <h2>Lesson 1.4 — What search intent is and how format-matching works</h2>
+
+        <h3>What is it</h3>
+        <p>Search intent is the underlying goal behind a query. Everything the classical curriculum taught about intent remains valid, and this lesson largely preserves it, with one addition.</p>
+        <p>The five familiar categories. <strong>Informational</strong> — the user wants to know something. <strong>Commercial</strong> — the user is evaluating options before a purchase. <strong>Transactional</strong> — the user is ready to act. <strong>Local</strong> — the user wants something geographically near. <strong>Navigational</strong> — the user wants a specific known destination.</p>
+        <p>The addition: intent now determines not only what format to build but <strong>whether the query is worth building for at all</strong>, because absorption risk tracks intent closely. Informational intent carries the highest absorption risk. Transactional and local carry the lowest, because the user must leave the results page to complete the action.</p>
+
+        <h3>Why it matters</h3>
+        <p>Intent mismatch is still the most common reason a good page fails to rank. Writing an explainer for a comparison query, or a sales page for a research query, produces a page that satisfies nobody.</p>
+        <p>But the newer failure is subtler: correctly matching format to an intent that no longer returns clicks. You can execute intent analysis perfectly and still build a page that cannot earn a visitor. So intent analysis and absorption scoring must run together, not sequentially.</p>
+
+        <h3>How to do it</h3>
+        <p>For each query, complete this:</p>
+<pre><code>Query:
+Intent category:
+Evidence for that classification:
+  (what the surface map shows, not what you assume)
+Format the SERP is rewarding:
+Absorption risk score (Lesson 1.3):
+Residual click value (Lesson 1.2):
+Build decision: BUILD / REFORMAT / SKIP
+If REFORMAT, target format:
+Monetization fit:
+Trust requirement:
+Owned-audience capture opportunity:
+</code></pre>
+
+        <p>The format-matching rule, which has not changed and remains one of the highest-value heuristics in SEO: <strong>build what is ranking, then exceed it.</strong> If calculators rank, build a calculator. If comparison tables rank, build a better table. If forum threads rank, the engine wants lived experience and you should supply genuine first-hand account or not compete. Never publish a blog post into a results page full of tools and expect to win.</p>
+
+        <h3>Lab 1.4 — Intent and build-decision matrix</h3>
+        <p>Take fifty queries. Classify intent with evidence from surface maps rather than assumption. Add absorption score and residual click value. Produce build decisions. Report the distribution: how many BUILD, REFORMAT, SKIP.</p>
+        <p>A realistic distribution for a competitive 2026 niche is roughly twenty percent build, forty percent reformat, forty percent skip. If you are producing eighty percent build, you are not being honest with the surface maps.</p>
+
+        <h3>Common mistakes</h3>
+        <p>Classifying intent from the keyword's grammar rather than from what the engine is actually rewarding — the engine's behavior is the evidence, your intuition is a hypothesis. Assuming "best X" is always commercial; sometimes the results page shows the engine reading it as informational. Ignoring mixed intent, where a query legitimately warrants a hybrid page. Skipping the absorption score because the intent analysis felt conclusive.</p>
+
+        <h3>Scenario assessment 1.4</h3>
+        <blockquote><p>Query: "small business loan requirements." 9,400 monthly searches, $22 CPC. Surface map: synthesized answer listing typical requirements, four ads from lenders, People Also Ask, then organic — top three organic results are lender pages, position four is a government resource, position five is a comparison site.</p>
+        <p>Classify the intent. Then decide what to build, if anything.</p></blockquote>
+
+        <div class="rubric">
+            <h4>Rubric</h4>
+            <p>A strong answer reads the intent as mixed — the phrasing is informational, but the presence of four lender ads and three lender pages in the top organic positions indicates the engine and the advertisers both read substantial commercial intent, meaning users searching this are close to applying. It notes the synthesized answer absorbs the pure informational component, so a requirements explainer is not viable. The government resource at position four signals that authoritative sourcing matters here. The viable build is a qualification tool: the user enters revenue, time in business, credit range, and desired amount, and receives an assessment of which loan types they plausibly qualify for, with a downloadable document checklist — which is transactional-adjacent, resists absorption, captures email at the point of highest intent, and monetizes through lender referral where legally permissible. The strongest answers flag that lender referral in this vertical may involve licensing requirements varying by jurisdiction and route that question to counsel before build rather than after. A weak answer classifies it as simply informational and proposes a well-sourced requirements guide, missing both the commercial signal and the absorption problem.</p>
+        </div>
+    </section>
+
+    <!-- =============== Lesson 1.5 =============== -->
+    <section class="lesson" id="lesson-5">
+        <h2>Lesson 1.5 — What makes a page worth citing</h2>
+
+        <h3>What is it</h3>
+        <p>The classical framing was "what makes a page rank." The better 2026 framing is "what makes a page worth citing," because that question covers ranking, retrieval, human sharing, and journalist reference simultaneously. A page that a knowledgeable human would cite is a page that tends to do well across all four.</p>
+        <p>The components. <strong>Relevance</strong> — it addresses the query. <strong>Substance</strong> — it contains something not available in the alternatives, which is the concept of information gain. <strong>Trust</strong> — the reader can determine who made it, on what basis, and how to correct it. <strong>Usability</strong> — it can be read and used on the device in hand. <strong>Currency</strong> — it is accurate as of a stated date. <strong>Attributability</strong> — it is the origin of something, so citing it is necessary rather than optional.</p>
+        <p>That last one is the newest and most important. If your page is the origin of a figure, a dataset, a benchmark, or a piece of first-hand testing, then anyone using that information has to point at you. Nothing else in this list confers that property.</p>
+
+        <h3>Why it matters</h3>
+        <p>Trust and citation-worthiness were always ranking factors. They are now something more: in a retrieval-and-synthesis pipeline, being the source of record is the closest thing available to a defensible position. Aggregated, well-written summaries of publicly available information are the most substitutable asset class in publishing. Original data is the least.</p>
+        <p>Google's quality rater guidelines articulate this as E-E-A-T — Experience, Expertise, Authoritativeness, Trustworthiness — with trust as the load-bearing element. That framework remains directly useful, and everything in the original curriculum's trust infrastructure section survives intact into this version.</p>
+
+        <h3>How to do it</h3>
+
+        <h4>Site-level trust infrastructure</h4>
+        <p>Build these before publishing YMYL content, not after:</p>
+<pre><code>/about/                      who you are, ownership disclosed
+/contact/                    a real, monitored channel
+/editorial-policy/           how content is made and reviewed
+/review-methodology/         how you evaluate products or services
+/corrections/                how errors are reported and fixed
+/advertiser-disclosure/      commercial relationships stated
+/privacy/  /terms/           legal baseline
+/authors/                    real people, verifiable credentials
+/reviewers/                  named experts, credentials, scope
+</code></pre>
+        <p>Plus vertical-specific disclaimers where applicable — financial, legal, insurance, medical, tax.</p>
+
+        <h4>Page-level trust signals</h4>
+        <p>Named author with relevant background. Named reviewer with verifiable credentials for YMYL. Publication and last-substantive-review dates that are honest. Primary sources for every factual claim. Stated methodology for any ranking or comparison. Explicit limitations and stated assumptions. Disclosure adjacent to commercial content, not buried in a footer. Honest scope — say what the page does not cover.</p>
+
+        <h4>Attributability</h4>
+        <p>For each cluster, ask: what does this site originate? If the answer is nothing, the site has no defensible position, and no amount of trust-page infrastructure changes that. Originating something means running a survey, compiling a dataset, benchmarking prices over time, testing products yourself, or maintaining a tracker that others come to rely on.</p>
+
+        <h3>Lab 1.5 — Trust build and origination plan</h3>
+        <p>Two deliverables. First, a complete trust-page inventory for your site: which pages, what each must contain, who writes it, when it ships — all before first publication. Second, an origination plan naming at least two things per site that will exist nowhere else, with the method, cost, and schedule for producing them.</p>
+
+        <h3>Common mistakes</h3>
+        <p>Building trust pages as compliance theater — thin, templated, obviously perfunctory pages signal the opposite of what they intend. Inventing or exaggerating credentials, which is both a violation of Standing Rule 2 and trivially discoverable. Claiming hands-on testing that did not occur. Updating the "last updated" date without substantive change, which is a form of dishonesty that damages trust with the humans who notice. Treating citation of others' sources as origination. Publishing YMYL content while telling yourself the reviewer will be added later.</p>
+
+        <h3>Scenario assessment 1.5</h3>
+        <blockquote><p>A cybersecurity site has forty pages, all well-written, all citing CISA and NIST guidance accurately, all reviewed by a named credentialed practitioner. Complete trust infrastructure. Twelve months in: 40,000 monthly impressions, 900 clicks, 60 referring domains all from directories, no citations in AI surfaces, minimal email growth.</p>
+        <p>Nothing is obviously wrong. What is missing?</p></blockquote>
+
+        <div class="rubric">
+            <h4>Rubric</h4>
+            <p>A strong answer identifies that the site has trust and expertise but no attributability — every page accurately restates guidance that originates with CISA and NIST, which means anyone needing that information can cite the primary source instead, and a synthesis engine will do exactly that. Quality is not the constraint; originality of contribution is. The remedy is origination: survey small-business operators on actual security practices and publish the results as the reference dataset for that question; benchmark security-tool pricing and features over time and maintain it as a tracker; build a readiness assessment producing personalized output; document real incident-response experience with permission. It should note the referring-domain profile (all directories) as confirming the diagnosis — nobody cites you because you have nothing that must be cited. The strongest answers observe that the credentialed reviewer is an underused asset who could be the source of original commentary and analysis rather than only a sign-off. A weak answer recommends more content, better technical SEO, or more link outreach — outreach in particular will fail for exactly the reason the site is stuck.</p>
+        </div>
+    </section>
+
+    <!-- =============== Lesson 1.6 =============== -->
+    <section class="lesson" id="lesson-6">
+        <h2>Lesson 1.6 — What high-value traffic is, honestly</h2>
+
+        <h3>What is it</h3>
+        <p>The vocabulary. <strong>CPM</strong> is what an advertiser pays per thousand impressions. <strong>RPM</strong> is what you earn per thousand pageviews or sessions, and is the number that concerns you. <strong>CPC</strong> is cost per click, which is a useful proxy for advertiser competition. <strong>CPA</strong> is cost per acquisition, the model behind most affiliate and lead-generation revenue.</p>
+        <p>The original curriculum then presented a list of high-CPM verticals and stopped. That list is accurate and incomplete, because it scores only one of the two variables that determine whether a keyword is worth pursuing.</p>
+
+        <h3>Why it matters</h3>
+        <p>High CPC means advertisers value the click. It says nothing about whether you will get the click. In 2026 those two things have decoupled, and the decoupling is systematic: many of the highest-CPC queries are definitional informational queries in regulated verticals, which is precisely the category with the highest absorption risk.</p>
+        <p>"What is professional liability insurance" is a high-CPC query and a low-value target. "Professional liability premium benchmark by consulting specialty, updated quarterly" is a lower-volume query and a genuinely valuable target, because it resists absorption, attracts citation, captures email at high intent, and monetizes through referral rather than impressions.</p>
+        <p>Scoring only CPC leads you directly into the worst available keywords.</p>
+
+        <h3>How to do it</h3>
+        <p>Score every candidate on both axes.</p>
+
+<pre><code>Value score (1–5 each)
+  Advertiser competition (CPC as proxy)
+  Purchase proximity
+  Affiliate or lead-gen availability
+  Email capture potential at this intent
+  Lifetime value of the reader acquired
+
+Displacement score (1–5 each, higher = worse)
+  Absorption risk (Lesson 1.3)
+  Surface crowding (Lesson 1.2)
+  Substitutability of the format
+  Incumbent authority strength
+
+Net priority = Value total − Displacement total
+</code></pre>
+
+        <p>Then allocate by quadrant:</p>
+        <table>
+            <thead><tr><th></th><th>Low displacement</th><th>High displacement</th></tr></thead>
+            <tbody>
+                <tr><td><strong>High value</strong></td><td>Build first. Your best keywords.</td><td>Reformat into a tool, dataset, or tested comparison.</td></tr>
+                <tr><td><strong>Low value</strong></td><td>Build cheaply for cluster coherence and retrieval eligibility.</td><td>Skip entirely.</td></tr>
+            </tbody>
+        </table>
+
+        <p>Note what this does to the original ten-vertical list. Insurance and mortgage definitional content lands in high-value/high-displacement — reformat, do not abandon. B2B SaaS tested comparisons land in high-value/low-displacement — priority tier. Dated regulatory trackers land in high-value/low-displacement. Generic finance explainers land in low-value/high-displacement — skip.</p>
+
+        <h3>Lab 1.6 — Two-axis keyword scoring</h3>
+        <p>Score one hundred keywords on both axes. Plot the quadrants. Report counts per quadrant, name your top ten build-first keywords, and specify the target reformat for your top ten high-value/high-displacement keywords.</p>
+        <p>Then compare this list against whatever keyword list you had before this course. The difference between the two lists is the value this course delivered.</p>
+
+        <h3>Common mistakes</h3>
+        <p>Using CPC as the sole selector, which is the error this lesson exists to correct. Ignoring email capture potential in the value score — a subscriber acquired is worth more than a pageview monetized, and considerably more than a display impression. Assuming display advertising is the monetization path for everything; in these verticals, affiliate, lead generation, and sponsorship generally exceed display substantially, and display should be treated as a floor rather than a plan. Failing to re-score, since displacement scores drift as surfaces change.</p>
+
+        <h3>Scenario assessment 1.6</h3>
+        <blockquote><p>Three candidates for a small-business finance site.</p>
+        <p>A: "business bank account" — 74,000/mo, $18 CPC, synthesized answer present, five ads, incumbent comparison sites with strong authority.</p>
+        <p>B: "best business bank account for LLC with foreign owners" — 320/mo, $24 CPC, no synthesized answer, two ads, thin incumbents.</p>
+        <p>C: "business banking fee comparison" — 1,900/mo, $9 CPC, synthesized answer present but citing three sources, moderate incumbents.</p>
+        <p>Score all three. Allocate a $6,000 content budget across them.</p></blockquote>
+
+        <div class="rubric">
+            <h4>Rubric</h4>
+            <p>A strong answer scores B highest on net priority despite the smallest volume — very high purchase proximity, strong affiliate availability, near-zero displacement, weak incumbents, and a specific enough need that email capture converts well. It scores A as high-value/high-displacement requiring reformat rather than direct competition, and notes that competing head-on against entrenched comparison sites for a query whose informational component is already absorbed is the worst use of the budget. C sits in the middle and is the strongest reformat candidate: the synthesized answer cites three sources, which means being the fourth cited source is achievable, and the natural format is a maintained fee tracker with proprietary data — which converts C from a moderate target into a high-value/low-displacement asset and a likely link magnet.</p>
+            <p>A defensible allocation is roughly $1,000 to B built well and quickly for early revenue and validation, $3,500 to C as a maintained proprietary fee dataset that becomes the site's origination asset, and $1,500 to A as a genuinely tested comparison with original screenshots and account-opening experience — accepting that A's return is brand visibility and citation rather than click volume. The strongest answers note that C's tracker, once established, gives the site standing to eventually compete for A, so the sequencing is strategic rather than merely budgetary. A weak answer allocates proportionally to search volume, which puts most of the budget into the query with the least residual click value and the strongest incumbents.</p>
+        </div>
+    </section>
+
+    <!-- =============== Final =============== -->
+    <section class="lesson" id="final">
+        <h2>Course 1 final project</h2>
+
+        <div class="callout callout-success">
+            <iconify-icon icon="lucide:folder-check" width="20"></iconify-icon>
+            <div>
+                <h4>Deliverable: the Search Reality Pack for one site</h4>
+<pre><code>1. Pipeline audit, 12 queries                    (Lab 1.1)
+2. Surface maps, 20 queries, mobile + desktop    (Lab 1.2)
+3. Absorption scoring and reallocation           (Lab 1.3)
+4. Intent and build-decision matrix, 50 queries  (Lab 1.4)
+5. Trust build plan + origination plan           (Lab 1.5)
+6. Two-axis scoring, 100 keywords, quadrant plot (Lab 1.6)
+7. One-page synthesis: what you will build, what
+   you will not build, and why — with the specific
+   thing your site will originate
+</code></pre>
+            </div>
+        </div>
+
+        <h3>Grading rubric</h3>
+        <table>
+            <thead><tr><th>Criterion</th><th>Strong</th><th>Weak</th></tr></thead>
+            <tbody>
+                <tr><td>Pipeline model</td><td>Five stages, correct diagnosis by stage</td><td>Crawl/index/rank only</td></tr>
+                <tr><td>Surface literacy</td><td>Mobile and desktop, dated, residual value estimated</td><td>Desktop, undated</td></tr>
+                <tr><td>Absorption reasoning</td><td>Formats reallocated, pages cut</td><td>Scores computed, plan unchanged</td></tr>
+                <tr><td>Intent analysis</td><td>Classified from SERP evidence</td><td>Classified from keyword grammar</td></tr>
+                <tr><td>Trust and origination</td><td>Names something that will exist nowhere else</td><td>Trust pages only</td></tr>
+                <tr><td>Keyword scoring</td><td>Two axes, quadrant allocation</td><td>CPC ranking</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Course 1 AI prompt</h3>
+<pre><code>Act as a search strategist working in the 2026 answer-engine
+environment. Assume synthesized answers absorb most definitional
+informational queries.
+
+Analyze these keywords for a site in [NICHE] targeting
+[AUDIENCE] in [COUNTRIES]:
+[PASTE KEYWORDS]
+
+For each, produce:
+1. Intent, with the SERP evidence supporting that reading.
+2. Format the results page is rewarding.
+3. Absorption risk score 1–10, with reasoning.
+4. Estimated residual click value 1–5.
+5. Build decision: BUILD / REFORMAT / SKIP.
+6. If REFORMAT: the specific tool, dataset, tracker, or
+   tested-comparison format that would resist absorption.
+7. Monetization fit and email-capture opportunity.
+8. Trust and expert-review requirement.
+
+Then produce, across the whole set:
+9. Quadrant allocation on value vs displacement.
+10. My ten priority builds, ranked.
+11. Two things this site should ORIGINATE that exist
+    nowhere else, with method and rough cost.
+12. What I should NOT build, and the budget saved.
+
+Rules:
+- Do not invent search volume, CPC, or SERP composition. Mark
+  anything requiring verification as "needs SERP check" or
+  "needs keyword tool check."
+- Do not recommend definitional content in high-CPC regulated
+  verticals without a reformat.
+- For YMYL topics, state the expert-review requirement.
+- Recommend nothing that requires fake testing, fake data,
+  fake credentials, or manipulation of AI surfaces.
+</code></pre>
+    </section>
+</article>
