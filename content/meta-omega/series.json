@@ -1,0 +1,44 @@
+{
+  "id": "meta-omega",
+  "slug": "meta-omega",
+  "code": "Ω",
+  "title": "سِلْسِلَةُ Meta-Ω — الْحِكْمَةُ الْجَامِعَةُ",
+  "titleEn": "Meta-Ω Series — The Comprehensive Wisdom",
+  "titleFr": "Série Meta-Ω — La Sagesse Universelle",
+  "subtitle": "الْمَسَارُ النَّقْدِيُّ لِسِلْسِلَةِ Meta-X",
+  "subtitleEn": "The critical review track of the Meta-X series",
+  "subtitleFr": "Le parcours critique de la série Meta-X",
+  "language": "ar",
+  "direction": "rtl",
+  "publisher": "HumanIT · 2030B",
+  "verified": "2026-08",
+  "accessStrategy": [
+    { "mode": "free" },
+    { "mode": "quiz", "quiz": "data/quizzes/meta-omega-book-02.json", "passScore": 70 },
+    { "mode": "affiliate", "minAffiliates": 3 },
+    { "mode": "purchase", "priceBTC": 1, "currency": "BTC" }
+  ],
+  "books": {
+    "book-01": {
+      "number": 1,
+      "titleEn": "Philosophy of Digital Science",
+      "titleFr": "Philosophie de la science numérique",
+      "track": "foundation",
+      "hours": 9
+    },
+    "book-02": {
+      "number": 2,
+      "titleEn": "Philosophy of Systems and Intelligence",
+      "titleFr": "Philosophie des systèmes et de l'intelligence",
+      "track": "systems",
+      "hours": 10
+    },
+    "book-03": {
+      "number": 3,
+      "titleEn": "Philosophy of Life and the Ethics of Destiny",
+      "titleFr": "Philosophie de la vie et éthique du destin",
+      "track": "ethics",
+      "hours": 11
+    }
+  }
+}
