@@ -1,202 +1,291 @@
-# W5D Academy
+# Meta-Ω — Book Library
 
-**SEO + Owned-Audience + High-Value Publishing Mastery — rebuilt for the answer-engine era.**
-For the **HumanIT** department of **2030B** projects.
-Curriculum **v2.0** · verified **2026-08**.
+A **static, server-less book library** for the Meta-Ω series: a critical review
+track of the Meta-X series. Content is authored as fully-vocalised Arabic
+Markdown, compiled to HTML by a small Node script, and read in a client-only
+reader with per-book access gating.
 
-A static, client-only course site consisting of a marketing/landing page and a local-first course reader with a tree navigation, per-lesson progress, bookmarks and notes stored in IndexedDB.
+Three languages (**English default**, Arabic, French), automatic browser-language
+detection, full RTL support, and no backend of any kind.
 
 ---
 
-## 1 · What's in this project
+## 1 · Quick start
 
-### Two entry pages
+```bash
+# no dependencies to install — the build script is dependency-free
+node tools/build-books.mjs        # content/**/*.md  →  books/*.html + data/library.js
 
-| Page | Purpose |
-|---|---|
-| `index.html` | Landing page. Hero, curriculum map (14 cards), tracks & spine, how-it-works tabs, featured course, roadmap, contact. Full mega-menu navigation. |
-| `courses.html` | Course reader app shell. Sidebar tree of courses/lessons, prose reader, per-lesson notes, bookmarks panel, progress persisted to IndexedDB. |
-
-### Course content files (`courses/*.html`)
-
-Each course is a plain HTML file whose `<article>` block is fetched on-demand by the reader.
-
-| File | Status | Contains |
-|---|---|---|
-| `courses/front-matter.html` | **Live** | 8 sections (why · governing question · tracks · standing rules · six-lesson spine · curriculum map · portfolio bet · risk register) |
-| `courses/course-0.html` | **Live** | Decision Economics & Kill Criteria — 6 lessons + description + final (rubric + prompt) |
-| `courses/course-1.html` | **Live** | Search Foundations in the Answer-Engine Era — 6 lessons + description + final |
-| `courses/course-11.html` | **Partial** | Measurement & Decision Loops — Lessons 11.5, 11.6, final project, rubric, prompt (11.1–11.4 pending) |
-
-### Supporting files
-
-```
-data/curriculum.js     Curriculum metadata — the single source of truth for the tree
-js/db.js               IndexedDB wrapper (window.W5DDB)
-js/academy.js          Reader logic — tree, hash routing, scroll-spy, notes, bookmarks
-js/main.js             Landing-page logic — mega menu, tabs, theme, reveal, back-to-top
-css/style.css          Shared: mega menu, curriculum cards, marketing sections, dark mode
-css/academy.css        Reader-only: tree, chrome, .prose-w5d, side panels
+python3 -m http.server 8080       # any static server works
+# open http://localhost:8080/
 ```
 
----
-
-## 2 · Public routes / URIs
-
-All URIs are relative — the site is fully static.
-
-### Landing (`index.html`)
-
-| Anchor | Section |
-|---|---|
-| `#home` | Hero |
-| `#curriculum` | Curriculum map (14 cards) |
-| `#tracks` | Two tracks + six-lesson spine |
-| `#spine` | The six-lesson spine block |
-| `#workflow` | How-it-works tabs |
-| `#about` | Featured course (C0) |
-| `#roadmap` | Publication schedule (Parts 1–5) |
-| `#contact` | Contact CTA |
-
-### Reader (`courses.html`)
-
-Hash routes: `#/<section-id>` or `#/<section-id>/<lesson-id>`
-
-| Route | Loads |
-|---|---|
-| `courses.html` | Welcome pane |
-| `courses.html#/front-matter` | Front Matter |
-| `courses.html#/front-matter/fm-4` | FM · Standing rules (scroll-anchored) |
-| `courses.html#/course-0` | Course 0 description |
-| `courses.html#/course-0/c0-l4` | C0 · Lesson 0.4 (Kill criteria) |
-| `courses.html#/course-1` | Course 1 description |
-| `courses.html#/course-1/c1-l5` | C1 · Lesson 1.5 (Citation-worthiness) |
-| `courses.html#/course-11` | Course 11 (partial — 11.5, 11.6, final) |
-| `courses.html#/course-2` … `#/course-13` | Roadmap pane (no content yet) |
-
-Section IDs are declared in `data/curriculum.js`. Lesson IDs and anchors match the `id` attributes in the `courses/*.html` files.
+There is **no bundler, no npm install and no build step at request time**.
+`tools/build-books.mjs` is run manually and its output is committed.
 
 ---
 
-## 3 · Data model & storage
+## 2 · Architecture
 
-All learner state is **local** to the browser via **IndexedDB** — nothing is uploaded.
+```
+content/<series>/<book-NN>/*.md   ← authored source (Arabic Markdown)
+content/<series>/series.json      ← series metadata + access strategy
+            │
+            │   node tools/build-books.mjs
+            ▼
+books/<series>__<book-NN>.html    ← generated, one file per book
+data/library.js                   ← generated, window.LIBRARY index
+            │
+            ▼
+index.html    (landing page)      → js/main.js
+library.html  (reader)            → js/library.js + js/library-ui.js
+```
 
-### Database: `w5d-academy` (v1)
+### Files
 
-| Object store | Key | Value shape |
-|---|---|---|
-| `progress` | `sectionId#lessonId` (string) | `{ key, sectionId, lessonId, state, updated }` — `state` in `{ 'completed', 'in-progress' }` |
-| `bookmarks` | `sectionId#lessonId` (string) | `{ key, sectionId, lessonId, created }` |
-| `notes` | `sectionId#lessonId` (string) | `{ key, sectionId, lessonId, text, updated }` |
-| `settings` | `name` (string) | `{ name, value }` — e.g. `last-position`, `expanded-sections`, theme |
+| Path | Role |
+| --- | --- |
+| `content/<series>/series.json` | Series metadata, per-book titles/track/hours, and the `accessStrategy[]` array. |
+| `content/<series>/<book-NN>/*.md` | Authored chapters. Filename prefix sets the order. |
+| `tools/md.mjs` | Dependency-free Markdown → HTML converter. |
+| `tools/build-books.mjs` | Build pipeline. Emits `books/*.html` and `data/library.js`. |
+| `books/*.html` | **Generated.** One document per book, each part wrapped in `<section id="…">`. Never hand-edit. |
+| `data/library.js` | **Generated.** `window.LIBRARY` with `getSeries / allBooks / getBook / getChapter`. |
+| `index.html` · `js/main.js` | Landing page: hero, library grid, access explainer, affiliate panel, roadmap. |
+| `library.html` | Reader shell. |
+| `js/library.js` | Reader **content**: routing, book tree, gate rendering, chapter rendering, pager. |
+| `js/library-ui.js` | Reader **chrome**: panels, notes, bookmarks, sidebar, progress, export/import, boot. |
+| `js/i18n.js` | `window.I18N` — en/ar/fr dictionaries, detection, RTL, `{placeholder}` interpolation. |
+| `js/db.js` | `window.OmegaDB` — IndexedDB (`omega-library`, 8 stores). Sole persistence layer. |
+| `js/access.js` | `window.OmegaAccess` — resolves and evaluates the access rule for a book. |
+| `js/quiz.js` | QCM wizard (book 2 gate), built from a JSON question file. |
+| `js/affiliate.js` | Referral codes, signed receipts, redemption (book 3 gate). |
+| `js/affiliate-ui.js` | Affiliate panel — inline (`mount`) and modal (`start`). |
+| `js/bitcoin.js` | Live BTC rate + step-by-step payment guide (book 4+ gate). |
+| `css/omega.css` | Shared stylesheet: tokens, buttons, badges, cards, modals, quiz/affiliate/bitcoin. |
+| `css/reader.css` | Reader stylesheet: app frame, tree, `.prose-omega` Arabic typography, gate, panels. |
 
-### Public API (`window.W5DDB`)
+---
+
+## 3 · Adding content (the drop-in workflow)
+
+This is the whole procedure for the next batch of Markdown files.
+
+**1 · Drop the file** into the right book folder using the naming convention —
+the numeric prefix is the sort key:
+
+```
+content/meta-omega/book-01/
+  00-cover.md         # cover
+  10-toc.md           # table of contents
+  20-intro.md         # introduction
+  30-chapter-01.md    # chapter 1
+  31-chapter-02.md    # chapter 2
+  …
+  90-outro.md         # conclusion
+  95-appendix.md      # appendix
+```
+
+**2 · Rebuild:**
+
+```bash
+node tools/build-books.mjs
+```
+
+**3 · Done.** No HTML, CSS or JS edits are needed. The build script:
+
+- converts the Markdown, preserving all Arabic diacritics in the rendered text;
+- derives each chapter's title, summary, heading list and reading time;
+- mines the table of contents so **declared-but-unwritten** chapters still appear
+  in the reader as `upcoming` placeholders;
+- rewrites `data/library.js`, which every page reads at runtime.
+
+Adding a **new book** means creating `content/<series>/book-04/` and adding a
+matching entry under `books` in `series.json`. Adding a **new series** means a
+new `content/<series>/` folder with its own `series.json`; the landing page and
+reader both iterate `window.LIBRARY.series`, so they pick it up automatically.
+
+> Diacritics are only ever stripped for slug generation and internal matching —
+> never in anything the reader sees.
+
+---
+
+## 4 · Access strategy
+
+Access rules are declared **per series**, positionally, in `series.json`:
+
+```json
+"accessStrategy": [
+  { "mode": "free" },
+  { "mode": "quiz", "quiz": "data/quizzes/meta-omega-book-02.json", "passScore": 70 },
+  { "mode": "affiliate", "minAffiliates": 3 },
+  { "mode": "purchase", "priceBTC": 1, "currency": "BTC" }
+]
+```
+
+Entry *n* applies to book *n*; **the last entry repeats** for every further book.
+So book 5, 6, 7… all inherit the purchase rule with no config change.
+
+| Book | Mode | How it unlocks |
+| --- | --- | --- |
+| 1 | `free` | Always open. No form, no account, no payment. |
+| 2 | `quiz` | Pass the QCM wizard (`passScore`, default 70%). Questions come from a JSON file. |
+| 3 | `affiliate` | Confirm `minAffiliates` referrals. |
+| 4+ | `purchase` | Pay `priceBTC` in Bitcoin and submit the transaction id. |
+
+`js/access.js` is the single decision point. `evaluate(book)` returns:
 
 ```js
-await W5DDB.open();
-await W5DDB.setProgress(sectionId, lessonId, state);
-await W5DDB.getProgressMap();
-await W5DDB.toggleBookmark(sectionId, lessonId);
-await W5DDB.isBookmarked(sectionId, lessonId);
-await W5DDB.getAllBookmarks();
-await W5DDB.getNote(sectionId, lessonId);
-await W5DDB.setNote(sectionId, lessonId, text);
-await W5DDB.getAllNotes();
-await W5DDB.getSetting(name); await W5DDB.setSetting(name, value);
-await W5DDB.exportAll();     // → { progress, bookmarks, notes, settings }
-await W5DDB.importAll(json); // ← merges into current DB
-await W5DDB.wipe();          // clears every store
+{ allowed, mode, reason, unlock, progress: { have, need }, rule }
 ```
 
-### Curriculum model (`window.CURRICULUM`)
+`js/library.js` calls it **before any chapter is revealed**, so a locked book
+shows the gate panel instead of content. Grants are written to IndexedDB
+(`unlocks` store) by `grantFromQuiz`, `grantFromAffiliates` and
+`grantFromPurchase`.
 
-```js
+### 4.1 · QCM (book 2)
+
+Questions live in `data/quizzes/<series>-<book>.json` and are trilingual:
+
+```json
 {
-  version: '2.0',
-  verified: '2026-08',
-  title, subtitle, department,
-  sections: [
+  "passScore": 70,
+  "perAttempt": 6,
+  "shuffle": true,
+  "questions": [
     {
-      id, code, track ('methods' | 'portfolio' | 'foundation'),
-      title, summary, hours, prerequisite,
-      file: 'courses/…html',
-      status: 'available' | 'partial' | 'roadmap',
-      lessons: [{ id, title, anchor }, …]
-    },
-    …
-  ],
-  getSection(id), allLessonIds()
+      "id": "q1",
+      "prompt": "…",  "promptEn": "…",  "promptFr": "…",
+      "options": [ { "id": "a", "text": "…", "textEn": "…", "textFr": "…" } ],
+      "answer": "a",
+      "explanation": "…"
+    }
+  ]
 }
 ```
 
-`status` semantics:
-- **available** — full content file present; all six lessons.
-- **partial** — file exists but not every lesson body is delivered; visible with a "partial" tag.
-- **roadmap** — no content file yet; the reader shows a synthesized "Coming next" pane.
+The current file is a **demo set** — replace the questions in place; no code
+changes are required.
+
+### 4.2 · Affiliate system (book 3)
+
+There is no server, so referrals are proven with **signed receipts** rather than
+a database lookup:
+
+1. Each device self-generates a stable code (`OMG-XXXXXX`) held in IndexedDB.
+2. The reader shares `library.html?ref=OMG-XXXXXX`.
+3. A visitor arriving with `?ref=` gets a *pending* inbound row and a
+   confirmation card. Confirming produces a **receipt**: base64url of
+   `{v, code, visitorId, ts, sig}`, where `sig` is a SHA-256 digest over
+   `SALT|code|visitorId|ts` (truncated), with a deterministic fallback hash on
+   non-secure origins where WebCrypto is unavailable.
+4. The receipt travels back to the referrer by same-device write, a
+   `library.html?receipt=<token>` link (Web Share / WhatsApp / email / copy), or
+   manual paste.
+5. Redemption validates the signature and code ownership, and rejects
+   `own-device` and `duplicate` receipts (de-duplicated by `visitorId`).
+
+This makes casual self-referral inconvenient and tampering detectable while
+staying entirely client-side. It is deliberately **not** a fraud-proof system —
+that would require a server. `simulateReferral()` is exposed for demos.
+
+### 4.3 · Bitcoin purchase (book 4+)
+
+`js/bitcoin.js` reads the live rate from Binance's public ticker and renders a
+five-step guide, then validates the submitted transaction id (64 hex chars) and
+records the purchase with a mempool.space link.
+
+> **Endpoint note.** `api.binance.com` answers **HTTP 451**
+> ("Service unavailable from a restricted location") in several regions and sends
+> **no** `Access-Control-Allow-Origin` header, so a browser on a static site
+> cannot read it. We therefore try `data-api.binance.vision` first — Binance's
+> official public market-data mirror, same `/api/v3` contract, key-less, and it
+> *does* send `access-control-allow-origin: *` — then fall back to the primary
+> hosts. The first host that answers is remembered for later calls.
+
+`PAY_ADDRESS` in `js/bitcoin.js` is a **placeholder**; replace it with a real
+receiving address before taking payments. Verification is currently
+format-level only (a real deployment needs a server or a block-explorer API to
+confirm the amount and confirmations).
 
 ---
 
-## 4 · Feature checklist
+## 5 · Internationalisation
 
-### Implemented
+`js/i18n.js` holds three dictionaries (`en`, `ar`, `fr`) of ~200 keys.
 
-- [x] Marketing landing page, fully rewritten for the course series (nav, hero, curriculum map, tracks, spine, how-it-works tabs, featured C0, roadmap, contact, footer).
-- [x] **Mega menu** on the landing page — three panels (Curriculum · Tracks & method · Resources), click-to-open, click-away close, ESC close, resize/hashchange close, keyboard aria-expanded, no position bugs.
-- [x] Mobile menu with accordion sub-sections.
-- [x] Course reader shell (`courses.html`) with tree, search, legend, header actions, notes panel, bookmarks panel.
-- [x] Front Matter, Course 0, Course 1 — full six-lesson content each.
-- [x] Course 11 — **partial**: Lessons 11.5, 11.6, final project + rubric + prompt (11.1–11.4 pending).
-- [x] Progress, bookmarks, notes — persisted in IndexedDB.
-- [x] Continue banner (resume from last position).
-- [x] Reading-progress bar + scroll-spy that keeps the tree in sync.
-- [x] Export / import / wipe of all local state (JSON).
-- [x] Light/dark theme, shared across pages via `localStorage['w5d-theme']`.
-- [x] Roadmap pane rendered for `status: 'roadmap'` courses.
-- [x] Cross-section prev/next pagination skipping non-available sections.
+- **English is the default**; the browser's preferred language
+  (`navigator.languages`) is detected on first visit and used if supported.
+- A choice is remembered in `localStorage['omega-lang']`; `?lang=xx` overrides.
+- Markup is annotated declaratively:
 
-### Not yet implemented
-
-- [ ] Lessons **11.1 – 11.4** (full lesson bodies) — the source document delivered only from the tail of 11.4 onward in this part.
-- [ ] Courses **2 – 10** and **12 – 13** — scheduled by the user for later parts (2–3 → 4–6 → 7–10 → 11–13 + capstone).
-- [ ] Server-hosted authentication or cross-device sync (out of scope — this is a static site).
-- [ ] Full-text search inside lesson bodies (current search is over lesson titles).
-
-### Recommended next steps
-
-1. Deliver **Course 2** and **Course 3** as the next batch (per stated plan): create `courses/course-2.html` and `courses/course-3.html`, flip `status: 'roadmap'` → `'available'` in `data/curriculum.js`, populate the `lessons: []` arrays with `{ id, title, anchor }`.
-2. Deliver the **remainder of Course 11** (11.1 – 11.4 full bodies); once done, change its `status: 'partial'` → `'available'` and remove the partial-notice callout from `courses/course-11.html`.
-3. Add print stylesheets (a rubric-graded curriculum benefits from paper artefacts).
-4. Add a compact "curriculum PDF export" that concatenates all `courses/*.html` articles.
-
----
-
-## 5 · Local development
-
-The reader uses `fetch()` and `IndexedDB`, both of which require an **HTTP origin**. Do **not** open the files with `file://` — nothing will load. Serve the folder with any static file server, for example:
-
-```bash
-python3 -m http.server 8080
-# then open  http://localhost:8080/index.html
+```html
+<h1 data-i18n="hero.title">…</h1>
+<p  data-i18n-html="intro.text">…</p>
+<input data-i18n-attr="placeholder:reader.searchPlaceholder">
+<span data-i18n="library.chapters" data-i18n-vars='{"n":12}'>…</span>
 ```
 
-To deploy, use the **Publish** tab in this environment; it will host the folder as a static site.
+- Switching to Arabic sets `dir="rtl"`, swaps the body font to **Cairo**, and
+  fires `i18n:change`; pages re-render their dynamic parts in response.
+- Book/chapter titles resolve through `I18N.field(obj, 'title')`, which prefers
+  `titleEn` / `titleFr` and falls back to the Arabic source.
+
+### RTL implementation note
+
+The npm package `tailwindcss-rtl` is a **PostCSS/Node plugin** — it calls
+`require('tailwindcss/plugin')` and has no browser bundle (`/dist/index.js`
+returns 404), so it cannot be loaded from a CDN `<script>` tag. Instead:
+
+- an **inline Tailwind plugin** in both HTML files registers the same logical
+  utilities (`.ms-*`, `.me-*`, `.ps-*`, `.pe-*`, `.start-*`, `.end-*`,
+  `.text-start`, `.text-end`, `.border-s`, `.border-e`, `.float-*`);
+- all hand-written CSS uses logical properties (`margin-inline-start`,
+  `inset-inline-end`, `border-inline-start`, `text-align: start`).
+
+One rule set serves both directions; `.omega-flip` mirrors directional icons.
+Arabic paragraphs use a taller line-height (2.05 vs 1.75) to accommodate
+diacritics.
 
 ---
 
-## 6 · Design system quick reference
+## 6 · Local-first storage
 
-| Token | Value |
-|---|---|
-| Brand | `#6328FF` (Tailwind `brand-500`) |
-| Accent | `#00C4FD` |
-| Ink (dark bg) | `#0b0b1a` |
-| Fonts | Inter (body), Plus Jakarta Sans (display), JetBrains Mono (code) |
-| Icon system | [Iconify](https://iconify.design) via `iconify-icon` web component |
-| CSS framework | Tailwind CSS via CDN + custom `css/style.css` / `css/academy.css` |
-| Persistence | IndexedDB (`w5d-academy` db, v1, 4 object stores) |
-| Routing | Hash-based (`#/<section>/<lesson>`) — no build step |
+Everything persists in IndexedDB (`omega-library`, via `window.OmegaDB`), across
+8 stores: `progress`, `bookmarks`, `notes`, `settings`, `unlocks`, `affiliates`,
+`quizzes`, `purchases`.
+
+Nothing is ever transmitted — there is no server, no analytics and no cookies.
+The reader menu offers **Export** (JSON download), **Import** and **Wipe**.
 
 ---
 
-© W5D — HumanIT department · 2030B programme. Curriculum v2.0 · verified 2026-08.
+## 7 · Conventions
+
+- **Never edit `books/*.html` or `data/library.js`** — they are generated.
+  Edit the Markdown and rebuild.
+- Terminology is *book* and *chapter* throughout (the earlier course/lesson
+  naming is fully retired).
+- Globals: `window.LIBRARY`, `OmegaDB`, `OmegaAccess`, `OmegaQuiz`,
+  `OmegaAffiliate`, `OmegaAffiliateUI`, `OmegaBitcoin`, `OmegaLibraryReader`,
+  `OmegaReaderUI`, `I18N`.
+- Custom events: `i18n:change`, `omega:unlocked`, `omega:affiliate-change`,
+  `omega:open-notes`.
+- Reader routes: `library.html?book=<bookId>&chapter=<chapterId>` (legacy
+  `#/<bookId>/<chapterId>` still resolves; `#headingId` anchors work).
+
+---
+
+## 8 · Known limitations
+
+- Access grants are **per device**, because storage is local-only. Clearing site
+  data resets them; use Export/Import to migrate.
+- Bitcoin verification checks transaction-id *format* only, not settlement.
+- The QCM file is a demo question set.
+- The Tailwind Play CDN prints a production warning; compile Tailwind ahead of
+  time for a real deployment.
+
+## License
+
+See [LICENSE](LICENSE).

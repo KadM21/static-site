@@ -1,0 +1,292 @@
+{
+  "id": "meta-omega-book-02",
+  "bookId": "meta-omega-book-02",
+  "demo": true,
+  "passScore": 70,
+  "shuffle": true,
+  "questionsPerAttempt": 6,
+  "title": {
+    "ar": "اخْتِبَارُ الْوُصُولِ إِلَى الْكِتَابِ الثَّانِي",
+    "en": "Access assessment — Book Two",
+    "fr": "Évaluation d’accès — Livre deux"
+  },
+  "intro": {
+    "ar": "أَسْئِلَةٌ مَأْخُوذَةٌ مِنَ الْكِتَابِ الْأَوَّلِ: فَلْسَفَةُ الْعِلْمِ الرَّقْمِيِّ. تَحْتَاجُ ٧٠٪ لِلنَّجَاح.",
+    "en": "Questions drawn from Book One: Philosophy of Digital Science. You need 70% to pass.",
+    "fr": "Questions tirées du Livre un : Philosophie de la science numérique. Il faut 70% pour réussir."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": {
+        "ar": "مَا الْمَسْأَلَةُ الْمِحْوَرِيَّةُ فِي الْفَصْلِ الْأَوَّلِ مِنَ الْكِتَابِ الْأَوَّلِ؟",
+        "en": "What is the central question of Book One, chapter one?",
+        "fr": "Quelle est la question centrale du chapitre un du Livre un ?"
+      },
+      "options": [
+        {
+          "ar": "الْفَرْقُ بَيْنَ الْحِسَابِ وَالْفَهْمِ",
+          "en": "The difference between computation and understanding",
+          "fr": "La différence entre le calcul et la compréhension"
+        },
+        {
+          "ar": "كَيْفِيَّةُ تَصْنِيعِ الشَّرَائِحِ الْإِلِكْتْرُونِيَّةِ",
+          "en": "How electronic chips are manufactured",
+          "fr": "Comment les puces électroniques sont fabriquées"
+        },
+        {
+          "ar": "تَارِيخُ شَرِكَاتِ الْحَوَاسِيبِ",
+          "en": "The history of computer corporations",
+          "fr": "L’histoire des entreprises informatiques"
+        },
+        {
+          "ar": "أَسْعَارُ الْمُعَالِجَاتِ فِي السُّوقِ",
+          "en": "Market prices of processors",
+          "fr": "Les prix des processeurs sur le marché"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "ar": "الْفَصْلُ الْأَوَّلُ يَسْأَلُ: هَلِ الْحَاسُوبُ آلَةٌ تَحْسُبُ أَمْ مَظْهَرٌ لِقُدْرَةِ الْعَقْلِ عَلَى تَجْسِيدِ أَفْكَارِهِ؟ وَمِحْوَرُهُ الْفَرْقُ بَيْنَ الْحِسَابِ وَالْفَهْمِ.",
+        "en": "Chapter one asks whether a computer is a calculating machine or a manifestation of the mind's power to embody its ideas — its axis is the distinction between computation and understanding.",
+        "fr": "Le chapitre un demande si l’ordinateur est une machine à calculer ou une manifestation du pouvoir de l’esprit — son axe est la distinction entre calcul et compréhension."
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": {
+        "ar": "الْمَنْهَجُ الَّذِي يَسِيرُ عَلَيْهِ كُلُّ فَصْلٍ فِي Meta-Ω يَتَكَوَّنُ مِنْ كَمْ خُطْوَةً؟",
+        "en": "How many steps make up the method every Meta-Ω chapter follows?",
+        "fr": "Combien d’étapes comporte la méthode suivie par chaque chapitre de Meta-Ω ?"
+      },
+      "options": [
+        { "ar": "ثَلَاثُ خُطُوَاتٍ", "en": "Three steps", "fr": "Trois étapes" },
+        { "ar": "أَرْبَعُ خُطُوَاتٍ", "en": "Four steps", "fr": "Quatre étapes" },
+        { "ar": "خَمْسُ خُطُوَاتٍ", "en": "Five steps", "fr": "Cinq étapes" },
+        { "ar": "سَبْعُ خُطُوَاتٍ", "en": "Seven steps", "fr": "Sept étapes" }
+      ],
+      "answer": 2,
+      "explanation": {
+        "ar": "الْخُطُوَاتُ الْخَمْسُ: عَرْضٌ وَفِيقٌ، تَحْلِيلُ الْمُقَدَّمَاتِ الْخَفِيَّةِ، نَقْدٌ وَتَمْحِيصٌ، تَعْمِيقٌ فَلْسَفِيٌّ، شَاهِدٌ مِنَ التُّرَاثِ الْعَرَبِيِّ.",
+        "en": "The five steps: faithful presentation, analysis of hidden premises, criticism and scrutiny, philosophical deepening, and a witness from the Arabic tradition.",
+        "fr": "Les cinq étapes : exposé fidèle, analyse des prémisses cachées, critique et examen, approfondissement philosophique, témoignage de la tradition arabe."
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": {
+        "ar": "الْفَصْلُ التَّاسِعُ يَطْرَحُ سُؤَالًا عَنِ الرِّيَاضِيَّاتِ. مَا هُوَ؟",
+        "en": "Chapter nine poses a question about mathematics. Which one?",
+        "fr": "Le chapitre neuf pose une question sur les mathématiques. Laquelle ?"
+      },
+      "options": [
+        {
+          "ar": "هَلْ هِيَ مُكْتَشَفَةٌ أَمْ مُخْتَرَعَةٌ؟",
+          "en": "Are they discovered or invented?",
+          "fr": "Sont-elles découvertes ou inventées ?"
+        },
+        {
+          "ar": "هَلْ يَجِبُ تَدْرِيسُهَا فِي الْمَدَارِسِ؟",
+          "en": "Should they be taught in schools?",
+          "fr": "Doivent-elles être enseignées à l’école ?"
+        },
+        {
+          "ar": "هَلْ هِيَ أَصْعَبُ مِنَ الْفِيزْيَاءِ؟",
+          "en": "Are they harder than physics?",
+          "fr": "Sont-elles plus difficiles que la physique ?"
+        },
+        {
+          "ar": "هَلْ تَحْتَاجُهَا الْبَرْمَجَةُ؟",
+          "en": "Does programming need them?",
+          "fr": "La programmation en a-t-elle besoin ?"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "ar": "عُنْوَانُ الْفَصْلِ التَّاسِعِ: «الرِّيَاضِيَّاتُ — هَلْ هِيَ مُكْتَشَفَةٌ أَمْ مُخْتَرَعَةٌ؟» وَهِيَ مَسْأَلَةُ وُجُودِ الرِّيَاضِيَّاتِ.",
+        "en": "Chapter nine is titled “Mathematics — discovered or invented?”, the question of mathematical existence.",
+        "fr": "Le chapitre neuf s’intitule « Mathématiques — découvertes ou inventées ? », la question de l’existence mathématique."
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": {
+        "ar": "مَا الَّذِي يُمَيِّزُ سِلْسِلَةَ Meta-Ω عَنْ سِلْسِلَةِ Meta-X؟",
+        "en": "What distinguishes the Meta-Ω series from the Meta-X series?",
+        "fr": "Qu’est-ce qui distingue la série Meta-Ω de la série Meta-X ?"
+      },
+      "options": [
+        {
+          "ar": "تُضِيفُ مَعْلُومَاتٍ تِقْنِيَّةً أَحْدَثَ",
+          "en": "It adds newer technical information",
+          "fr": "Elle ajoute des informations techniques plus récentes"
+        },
+        {
+          "ar": "لَا تُضِيفُ مَعْلُومَةً بَلْ تُرَاجِعُ نَقْدًا وَتَسْأَلُ عَنِ الْأُصُولِ وَالْمَقَاصِدِ",
+          "en": "It adds no information; it reviews critically and asks about origins and purposes",
+          "fr": "Elle n’ajoute aucune information ; elle révise de façon critique et interroge origines et finalités"
+        },
+        {
+          "ar": "تَسْتَبْدِلُ Meta-X بِالْكُلِّيَّةِ",
+          "en": "It replaces Meta-X entirely",
+          "fr": "Elle remplace entièrement Meta-X"
+        },
+        {
+          "ar": "تُتَرْجِمُ Meta-X إِلَى لُغَاتٍ أُخْرَى",
+          "en": "It translates Meta-X into other languages",
+          "fr": "Elle traduit Meta-X dans d’autres langues"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "ar": "الْغِلَافُ يُصَرِّحُ: سِلْسِلَةٌ ثَانِيَةٌ لَا تُضِيفُ مَعْلُومَةً جَدِيدَةً، بَلْ تُرَاجِعُهَا نَقْدًا، وَتَنْقُلُ الْقَارِئَ مِنْ «كَيْفَ يَعْمَلُ؟» إِلَى «مَا مَعْنَى أَنْ يَعْمَلَ؟».",
+        "en": "The cover states plainly: a second series that adds no new information but reviews it critically, moving the reader from “how does it work?” to “what does it mean that it works?”.",
+        "fr": "La couverture l’affirme : une seconde série qui n’ajoute aucune information mais révise de façon critique, faisant passer le lecteur de « comment cela marche ? » à « que signifie que cela marche ? »."
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": {
+        "ar": "الْعَهْدُ الْأَخْلَاقِيُّ لِلسِّلْسِلَةِ يَرْفُضُ أَمْرَيْنِ. مَا هُمَا؟",
+        "en": "The series' ethical covenant refuses two things. Which?",
+        "fr": "L’engagement éthique de la série refuse deux choses. Lesquelles ?"
+      },
+      "options": [
+        {
+          "ar": "التَّسْخِيرَ الْعَسْكَرِيَّ لِلْعِلْمِ وَاسْتِثْمَارَ الْحَيَاةِ اسْتِثْمَارًا مُنْتَهِكًا",
+          "en": "Military harnessing of science, and violating exploitation of life",
+          "fr": "L’asservissement militaire de la science et l’exploitation abusive du vivant"
+        },
+        {
+          "ar": "النَّشْرَ الْمَجَّانِيَّ وَالتَّرْجَمَةَ",
+          "en": "Free publication and translation",
+          "fr": "La publication gratuite et la traduction"
+        },
+        {
+          "ar": "الرِّيَاضِيَّاتِ وَالْمَنْطِقَ",
+          "en": "Mathematics and logic",
+          "fr": "Les mathématiques et la logique"
+        },
+        {
+          "ar": "النَّقْدَ وَالتَّمْحِيصَ",
+          "en": "Criticism and scrutiny",
+          "fr": "La critique et l’examen"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "ar": "الْعَهْدُ: لَا تَسْخِيرَ لِلْعِلْمِ عَسْكَرِيًّا، وَلَا اسْتِثْمَارَ لِلْحَيَاةِ اسْتِثْمَارًا مُنْتَهِكًا. وَيَزِيدُ أَنَّ النَّقْدَ لَا يَكُونُ تَفْكِيكًا لِلْقِيَمِ بَلْ تَحْصِينًا لَهَا.",
+        "en": "The covenant: no military harnessing of science, no violating exploitation of life — and criticism must fortify values rather than dissolve them.",
+        "fr": "L’engagement : aucun asservissement militaire de la science, aucune exploitation abusive du vivant — et la critique doit fortifier les valeurs, non les dissoudre."
+      }
+    },
+    {
+      "id": "q6",
+      "prompt": {
+        "ar": "الْفَصْلُ الْخَامِسُ يُعَمِّقُ مَبْحَثَ الْخَوَارِزْمِيَّاتِ. أَيُّ مَسْأَلَةٍ يُثِيرُهَا؟",
+        "en": "Chapter five deepens the study of algorithms. Which issue does it raise?",
+        "fr": "Le chapitre cinq approfondit l’étude des algorithmes. Quelle question soulève-t-il ?"
+      },
+      "options": [
+        {
+          "ar": "سُرْعَةُ التَّنْفِيذِ فِي الْحَوَاسِيبِ الْحَدِيثَةِ",
+          "en": "Execution speed on modern computers",
+          "fr": "La vitesse d’exécution sur les ordinateurs modernes"
+        },
+        {
+          "ar": "مَسْأَلَةُ الْعَدْلِ الْخَوَارِزْمِيِّ، وَهَلِ الْخَوَارِزْمِيَّةُ عَقْلٌ مُصَغَّرٌ أَمْ وَصْفَةٌ عَمْيَاءُ",
+          "en": "Algorithmic justice, and whether an algorithm is a miniature mind or a blind recipe",
+          "fr": "La justice algorithmique, et si un algorithme est un esprit miniature ou une recette aveugle"
+        },
+        {
+          "ar": "لُغَاتُ الْبَرْمَجَةِ الْأَكْثَرُ رَوَاجًا",
+          "en": "The most popular programming languages",
+          "fr": "Les langages de programmation les plus populaires"
+        },
+        {
+          "ar": "تَكْلِفَةُ الذَّاكِرَةِ الْعَشْوَائِيَّةِ",
+          "en": "The cost of random-access memory",
+          "fr": "Le coût de la mémoire vive"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "ar": "الْفَصْلُ الْخَامِسُ: «الْخَوَارِزْمِيَّةُ — فَلْسَفَةُ الطَّرِيقِ الْمَضْبُوطِ»، مِنَ الْخَوَارِزْمِيِّ إِلَى عَصْرِ الشَّبَكَاتِ، وَفِيهِ مَسْأَلَةُ الْعَدْلِ الْخَوَارِزْمِيِّ.",
+        "en": "Chapter five — “The algorithm: philosophy of the exact path” — runs from al-Khwārizmī to the network era and raises algorithmic justice.",
+        "fr": "Le chapitre cinq — « L’algorithme : philosophie du chemin exact » — va d’al-Khwārizmī à l’ère des réseaux et soulève la justice algorithmique."
+      }
+    },
+    {
+      "id": "q7",
+      "prompt": {
+        "ar": "مَاذَا يَتَنَاوَلُ الْفَصْلُ الثَّانِيَ عَشَرَ مِنَ الْكِتَابِ الْأَوَّلِ؟",
+        "en": "What does chapter twelve of Book One address?",
+        "fr": "Que traite le chapitre douze du Livre un ?"
+      },
+      "options": [
+        {
+          "ar": "الْجِسْرَ إِلَى الْكِتَابِ الثَّانِي: نَحْوَ فَلْسَفَةِ الْأَنْظِمَةِ وَالذَّكَاءِ",
+          "en": "The bridge to Book Two: toward a philosophy of systems and intelligence",
+          "fr": "Le pont vers le Livre deux : vers une philosophie des systèmes et de l’intelligence"
+        },
+        {
+          "ar": "مُلْحَقًا بِمَصْطَلَحَاتِ الْحَاسُوبِ",
+          "en": "A glossary of computer terminology",
+          "fr": "Un glossaire de termes informatiques"
+        },
+        {
+          "ar": "سِيرَةَ مُؤَلِّفِ Meta-X",
+          "en": "A biography of the Meta-X author",
+          "fr": "Une biographie de l’auteur de Meta-X"
+        },
+        {
+          "ar": "تَمَارِينَ تَطْبِيقِيَّةً فِي الْبَرْمَجَةِ",
+          "en": "Practical programming exercises",
+          "fr": "Des exercices pratiques de programmation"
+        }
+      ],
+      "answer": 0,
+      "explanation": {
+        "ar": "الْفَصْلُ الثَّانِيَ عَشَرَ خَاتِمَةٌ تَجْمَعُ نَتَائِجَ النَّقْدِ وَتُسَلِّمُ إِلَى مُرَاجَعَةِ كُتُبِ الْأَنْظِمَةِ وَالذَّكَاءِ وَالْبَيَانَاتِ.",
+        "en": "Chapter twelve is a conclusion that gathers the results of the critique and hands over to the review of the systems, intelligence and data books.",
+        "fr": "Le chapitre douze est une conclusion qui rassemble les résultats de la critique et passe le relais à la revue des livres sur les systèmes, l’intelligence et les données."
+      }
+    },
+    {
+      "id": "q8",
+      "prompt": {
+        "ar": "الْفَصْلُ الثَّانِي يَتَأَمَّلُ فِي الْبِتِّ وَالْبَايِتِ. مَا سُؤَالُهُ الْأَسَاسُ؟",
+        "en": "Chapter two contemplates the bit and the byte. What is its basic question?",
+        "fr": "Le chapitre deux contemple le bit et l’octet. Quelle est sa question fondamentale ?"
+      },
+      "options": [
+        {
+          "ar": "كَمْ بَايِتًا يَحْتَاجُ الْمِلَفُّ الْوَاحِدُ؟",
+          "en": "How many bytes does one file need?",
+          "fr": "Combien d’octets nécessite un fichier ?"
+        },
+        {
+          "ar": "هَلِ الْبِتُّ مَادَّةٌ أَمْ مَعْنًى؟",
+          "en": "Is the bit matter or meaning?",
+          "fr": "Le bit est-il matière ou sens ?"
+        },
+        {
+          "ar": "مَنِ اخْتَرَعَ النِّظَامَ الثُّنَائِيَّ؟",
+          "en": "Who invented the binary system?",
+          "fr": "Qui a inventé le système binaire ?"
+        },
+        {
+          "ar": "أَيُّ تَرْمِيزٍ أَفْضَلُ لِلْعَرَبِيَّةِ؟",
+          "en": "Which encoding is best for Arabic?",
+          "fr": "Quel encodage convient le mieux à l’arabe ?"
+        }
+      ],
+      "answer": 1,
+      "explanation": {
+        "ar": "الْفَصْلُ الثَّانِي: «فَلْسَفَةُ الْوَحْدَةِ الصُّغْرَى» — هَلِ الْبِتُّ مَادَّةٌ أَمْ مَعْنًى؟ وَمَاذَا يَكْشِفُ بِنَاءُ عَالَمٍ عَظِيمٍ مِنْ صِفْرٍ وَوَاحِدٍ عَنْ عَقْلِ الْبَشَرِ؟",
+        "en": "Chapter two — “philosophy of the smallest unit” — asks whether the bit is matter or meaning, and what building a vast world from zeros and ones reveals about the human mind.",
+        "fr": "Le chapitre deux — « philosophie de la plus petite unité » — demande si le bit est matière ou sens, et ce que révèle sur l’esprit humain la construction d’un vaste monde à partir de zéros et de uns."
+      }
+    }
+  ]
+}

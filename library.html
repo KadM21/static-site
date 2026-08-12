@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" data-i18n="meta.description"
+          content="Meta-Ω Library — a critical review of the Meta-X series. Read in Arabic, English or French. HumanIT · 2030B.">
+    <title data-i18n="reader.myLibrary">Meta-Ω Library</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236328FF'/%3E%3Ctext x='50%25' y='56%25' font-family='Inter,sans-serif' font-size='34' font-weight='800' fill='white' text-anchor='middle' dominant-baseline='middle'%3E%CF%A9%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts: Cairo for Arabic, Inter for Latin, JetBrains Mono for code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!--
+      RTL support note
+      ----------------
+      The npm package `tailwindcss-rtl` is a PostCSS/Node plugin: it does
+      `require('tailwindcss/plugin')`, so it cannot be loaded from a CDN
+      <script> tag in the browser (there is no /dist browser bundle — the
+      URL 404s). We therefore register the same logical-property utilities
+      as an inline Tailwind plugin below, and css/omega.css + css/reader.css
+      are written entirely with logical properties (margin-inline-start,
+      inset-inline-end, border-inline-start…). One rule set, both directions.
+    -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        arabic: ['Cairo', 'Noto Naskh Arabic', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f3efff', 100: '#e6dcff', 200: '#cab4ff', 300: '#a886ff', 400: '#8a5cff',
+                            500: '#6328FF', 600: '#5421e0', 700: '#4419b3', 800: '#321285', 900: '#1f0a5c'
+                        },
+                        accent: '#00C4FD',
+                        ink: '#0b0b1a'
+                    }
+                }
+            },
+            plugins: [
+                // tailwindcss-rtl equivalent, expressed with logical properties
+                function ({ addUtilities, theme }) {
+                    const spacing = theme('spacing');
+                    const utilities = {};
+                    Object.keys(spacing).forEach(function (key) {
+                        const v = spacing[key];
+                        utilities['.ms-' + key] = { 'margin-inline-start': v };
+                        utilities['.me-' + key] = { 'margin-inline-end': v };
+                        utilities['.ps-' + key] = { 'padding-inline-start': v };
+                        utilities['.pe-' + key] = { 'padding-inline-end': v };
+                        utilities['.start-' + key] = { 'inset-inline-start': v };
+                        utilities['.end-' + key] = { 'inset-inline-end': v };
+                    });
+                    utilities['.text-start'] = { 'text-align': 'start' };
+                    utilities['.text-end'] = { 'text-align': 'end' };
+                    utilities['.border-s'] = { 'border-inline-start-width': '1px' };
+                    utilities['.border-e'] = { 'border-inline-end-width': '1px' };
+                    utilities['.float-start'] = { float: 'inline-start' };
+                    utilities['.float-end'] = { float: 'inline-end' };
+                    addUtilities(utilities);
+                }
+            ]
+        };
+    </script>
+
+    <link rel="stylesheet" href="css/omega.css">
+    <link rel="stylesheet" href="css/reader.css">
+</head>
+
+<body class="app-body">
+
+    <!-- reading progress -->
+    <div id="reading-progress-track"><div id="reading-progress"></div></div>
+
+    <!-- ============================== HEADER ============================== -->
+    <header class="app-header">
+        <div class="app-header-inner">
+            <button class="icon-btn" id="sidebar-toggle" aria-label="Menu" data-i18n-attr="aria-label:nav.menu">
+                <iconify-icon icon="lucide:panel-left" width="18"></iconify-icon>
+            </button>
+
+            <a class="app-brand" href="index.html">
+                <span class="app-brand-mark">Ω</span>
+                <span data-i18n="reader.library">Library</span>
+            </a>
+
+            <span class="app-header-title" id="app-header-title"></span>
+
+            <nav class="app-header-nav">
+                <!-- language switcher -->
+                <div class="lang-wrap">
+                    <button class="icon-btn" data-lang-toggle aria-label="Language"
+                            data-i18n-attr="aria-label:lang.label">
+                        <iconify-icon icon="lucide:languages" width="18"></iconify-icon>
+                    </button>
+                    <div class="lang-drop">
+                        <button type="button" data-lang-option="en">
+                            <iconify-icon icon="lucide:check" width="14"></iconify-icon>
+                            <span data-i18n="lang.en">English</span><span class="lang-tag">en</span>
+                        </button>
+                        <button type="button" data-lang-option="ar">
+                            <iconify-icon icon="lucide:check" width="14"></iconify-icon>
+                            <span data-i18n="lang.ar">العربية</span><span class="lang-tag">ar</span>
+                        </button>
+                        <button type="button" data-lang-option="fr">
+                            <iconify-icon icon="lucide:check" width="14"></iconify-icon>
+                            <span data-i18n="lang.fr">Français</span><span class="lang-tag">fr</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="icon-btn" id="btn-affiliate" aria-label="Affiliates"
+                        data-i18n-attr="aria-label:aff.title">
+                    <iconify-icon icon="lucide:users" width="18"></iconify-icon>
+                </button>
+
+                <button class="icon-btn" id="btn-bookmarks" aria-label="Bookmarks"
+                        data-i18n-attr="aria-label:reader.bookmarksNotes">
+                    <iconify-icon icon="lucide:bookmark" width="18"></iconify-icon>
+                </button>
+
+                <button class="icon-btn" id="theme-toggle" aria-label="Theme" data-i18n-attr="aria-label:nav.theme">
+                    <iconify-icon id="theme-icon" icon="lucide:moon" width="18"></iconify-icon>
+                </button>
+
+                <div class="menu-wrap">
+                    <button class="icon-btn" id="menu-toggle" aria-label="More" data-i18n-attr="aria-label:nav.menu">
+                        <iconify-icon icon="lucide:more-vertical" width="18"></iconify-icon>
+                    </button>
+                    <div class="menu-drop" id="menu-drop">
+                        <a href="index.html">
+                            <iconify-icon icon="lucide:home" width="15"></iconify-icon>
+                            <span data-i18n="nav.backToSite">Back to the site</span>
+                        </a>
+                        <div class="menu-sep"></div>
+                        <button type="button" id="btn-export">
+                            <iconify-icon icon="lucide:download" width="15"></iconify-icon>
+                            <span data-i18n="reader.export">Export my data</span>
+                        </button>
+                        <button type="button" id="btn-import">
+                            <iconify-icon icon="lucide:upload" width="15"></iconify-icon>
+                            <span data-i18n="reader.import">Import data</span>
+                        </button>
+                        <div class="menu-sep"></div>
+                        <button type="button" id="btn-wipe" class="is-danger">
+                            <iconify-icon icon="lucide:trash-2" width="15"></iconify-icon>
+                            <span data-i18n="reader.wipe">Erase all data</span>
+                        </button>
+                        <input type="file" id="file-import" accept="application/json" hidden>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================== SHELL =============================== -->
+    <div class="app-shell">
+
+        <!-- ---------------------------- sidebar -------------------------- -->
+        <aside class="app-sidebar" id="app-sidebar">
+            <div class="sidebar-search">
+                <iconify-icon class="sidebar-search-icon" icon="lucide:search" width="15"></iconify-icon>
+                <input type="search" id="tree-search" placeholder="Search chapters…"
+                       data-i18n-attr="placeholder:reader.searchPlaceholder" autocomplete="off">
+            </div>
+
+            <div class="sidebar-legend">
+                <span><span class="tree-dot is-done"></span><span data-i18n="reader.markedComplete">Read</span></span>
+                <span><span class="tree-dot is-reading"></span><span data-i18n="reader.progress">Reading</span></span>
+                <span><span class="tree-dot"></span><span data-i18n="reader.upcoming">Upcoming</span></span>
+            </div>
+
+            <nav class="book-tree" id="book-tree" aria-label="Books"></nav>
+
+            <div class="sidebar-foot">
+                <span data-i18n="footer.localFirst">Everything stays on this device.</span>
+                <span data-i18n="footer.rights">HumanIT · 2030B</span>
+            </div>
+        </aside>
+        <div id="sidebar-backdrop"></div>
+
+        <!-- ---------------------------- reader --------------------------- -->
+        <main class="app-reader">
+            <div class="continue-banner" id="continue-banner">
+                <iconify-icon icon="lucide:history" width="18"></iconify-icon>
+                <span class="continue-banner-text"></span>
+                <button type="button" class="omega-btn omega-btn-primary omega-btn-sm" data-continue-go
+                        data-i18n="reader.continue">Continue</button>
+                <button type="button" class="icon-btn" data-continue-dismiss aria-label="Dismiss"
+                        data-i18n-attr="aria-label:reader.dismiss">
+                    <iconify-icon icon="lucide:x" width="16"></iconify-icon>
+                </button>
+            </div>
+
+            <div class="reader-container" id="reader"></div>
+        </main>
+    </div>
+
+    <!-- ============================== PANELS ============================== -->
+    <aside class="side-panel" id="notes-panel" aria-labelledby="notes-title">
+        <header class="side-panel-head">
+            <h2 class="side-panel-title" id="notes-title" data-i18n="reader.notes">Notes</h2>
+            <button class="icon-btn" data-panel-close aria-label="Close" data-i18n-attr="aria-label:common.close">
+                <iconify-icon icon="lucide:x" width="18"></iconify-icon>
+            </button>
+        </header>
+        <div class="side-panel-body">
+            <textarea id="notes-textarea" placeholder="Your thoughts…"
+                      data-i18n-attr="placeholder:reader.notesPlaceholder"></textarea>
+        </div>
+        <div class="side-panel-foot">
+            <span id="notes-status"></span>
+            <span data-i18n="footer.localFirst">Stored on this device only.</span>
+        </div>
+    </aside>
+
+    <aside class="side-panel" id="bookmarks-panel" aria-labelledby="bookmarks-title">
+        <header class="side-panel-head">
+            <h2 class="side-panel-title" id="bookmarks-title" data-i18n="reader.bookmarksNotes">Bookmarks &amp; notes</h2>
+            <button class="icon-btn" data-panel-close aria-label="Close" data-i18n-attr="aria-label:common.close">
+                <iconify-icon icon="lucide:x" width="18"></iconify-icon>
+            </button>
+        </header>
+        <div class="side-panel-body">
+            <h3 class="bm-group-title" data-i18n="reader.bookmarks">Bookmarks</h3>
+            <div class="bm-list" id="bookmarks-list"></div>
+            <h3 class="bm-group-title" data-i18n="reader.notes">Notes</h3>
+            <div class="bm-list" id="notes-list"></div>
+        </div>
+    </aside>
+
+    <div id="panel-backdrop"></div>
+
+    <!-- ============================== SCRIPTS ============================= -->
+    <script src="js/i18n.js"></script>
+    <script src="data/library.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/access.js"></script>
+    <script src="js/affiliate.js"></script>
+    <script src="js/affiliate-ui.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/bitcoin.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/library-ui.js"></script>
+</body>
+
+</html>
