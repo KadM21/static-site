@@ -1,0 +1,109 @@
+#===================================================================
+# Cloudflare Worker — Meta-Ω API backend for metax.academy
+#
+# The static book library is deployed to Cloudflare Pages on
+#   books.metax.academy
+# and this Worker serves the API on
+#   api.metax.academy
+# plus the SaaS wildcard  *.metax.academy
+#
+# Deploy:  npx wrangler deploy
+# See ../CLOUDFLARE-SETUP.md for the full step-by-step guide.
+#===================================================================
+
+name = "metax-api"
+main = "src/index.js"
+compatibility_date = "2025-08-01"
+workers_dev = true
+
+#-------------------------------------------------------------------
+# Routes
+#-------------------------------------------------------------------
+# Leave these commented out for the FIRST deploy: a custom domain
+# cannot be attached before the Worker exists. After the first
+# `npx wrangler deploy`, add api.metax.academy as a custom domain
+# (dashboard or the `routes` entry below), then deploy again.
+#
+# The wildcard route powers the SaaS subdomains. It requires the
+# wildcard DNS record  *  ->  192.0.2.0  (proxied).
+#-------------------------------------------------------------------
+# routes = [
+#   { pattern = "api.metax.academy", custom_domain = true },
+#   { pattern = "*.metax.academy/*", zone_name = "metax.academy" }
+# ]
+
+#-------------------------------------------------------------------
+# Public configuration (non-secret). Secrets go in via
+# `npx wrangler secret put NAME` — never in this file.
+#-------------------------------------------------------------------
+[vars]
+SITE_ORIGIN = "https://books.metax.academy"
+APEX_DOMAIN = "metax.academy"
+WORKER_URL = "https://api.metax.academy"
+# Comma-separated list of browser origins allowed to call this API.
+ALLOWED_ORIGINS = "https://books.metax.academy,https://metax.academy,https://www.metax.academy"
+# Reserved subdomains that users may never claim.
+RESERVED_SUBDOMAINS = "api,www,books,mail,admin,app,service,cdn,static,assets,dash,dashboard,blog,docs,status,ns1,ns2,ftp,smtp,imap,webmail,test,dev,staging"
+
+#-------------------------------------------------------------------
+# CMS bootstrap account
+#-------------------------------------------------------------------
+# On the first request to /api/admin/* the Worker seeds ONE account
+# from these values, flagged must_change_password = 1. That flag makes
+# every admin route except /api/admin/password return 403, so these
+# credentials cannot be used to change content — only to replace
+# themselves.
+#
+# ADMIN_DEFAULT_USER is not sensitive. ADMIN_DEFAULT_PASS is:
+# set it as a secret instead of leaving the fallback in place —
+#   npx wrangler secret put ADMIN_DEFAULT_PASS
+# If you skip that, the seed password is  ChangeMe!2026
+#-------------------------------------------------------------------
+ADMIN_DEFAULT_USER = "admin"
+# ADMIN_DEFAULT_PASS = set via `wrangler secret put` — never here
+ADMIN_DEFAULT_EMAIL = "admin@metax.academy"
+
+#-------------------------------------------------------------------
+# D1 — relational storage (users, sync payloads, sites, files, orders)
+# Create it, then paste the returned id here:
+#   npx wrangler d1 create metax-db
+#-------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "metax-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+#-------------------------------------------------------------------
+# R2 — object storage for uploaded Markdown
+#   npx wrangler r2 bucket create metax-uploads
+#-------------------------------------------------------------------
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "metax-uploads"
+
+#-------------------------------------------------------------------
+# Cron — nightly cleanup (see scheduled() in src/index.js)
+#-------------------------------------------------------------------
+[triggers]
+crons = ["0 3 * * *"]
+
+#-------------------------------------------------------------------
+# Observability — surfaces logs in the dashboard
+#-------------------------------------------------------------------
+[observability]
+enabled = true
+
+#-------------------------------------------------------------------
+# Local development
+#   npx wrangler dev --local
+# Uses a local D1 file and an in-memory R2, so no cloud resources
+# are touched.
+#-------------------------------------------------------------------
+[env.dev.vars]
+SITE_ORIGIN = "http://localhost:8080"
+APEX_DOMAIN = "localhost"
+WORKER_URL = "http://localhost:8787"
+ALLOWED_ORIGINS = "http://localhost:8080,http://127.0.0.1:8080"
+RESERVED_SUBDOMAINS = "api,www,books,mail,admin"
+ADMIN_DEFAULT_USER = "admin"
+ADMIN_DEFAULT_PASS = "ChangeMe!2026"

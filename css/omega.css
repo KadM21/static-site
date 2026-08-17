@@ -1532,3 +1532,416 @@ body.omega-modal-open {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ------------------------------------------------------------------ *
+   14. account & cloud sync  (js/account-ui.js)
+
+   Only ever rendered when a Worker API is reachable, so none of this
+   appears on a purely static deployment.
+ * ------------------------------------------------------------------ */
+
+.omega-account-slot {
+    display: inline-flex;
+    align-items: center;
+}
+
+.omega-account-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.6rem 0.3rem 0.35rem;
+    border: 1px solid var(--omega-line);
+    border-radius: 999px;
+    background: var(--omega-surface);
+    color: var(--omega-text-strong);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.omega-account-btn:hover {
+    border-color: var(--omega-brand);
+    box-shadow: var(--omega-shadow);
+}
+
+.omega-avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 26px;
+    block-size: 26px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--omega-brand), var(--omega-accent));
+    color: #fff;
+    flex: 0 0 auto;
+}
+
+.omega-avatar-img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.omega-avatar-initial {
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* The name is decoration; on narrow screens the avatar alone is enough. */
+@media (max-width: 640px) {
+    .omega-account-label {
+        display: none;
+    }
+}
+
+/* -------------------------------- tabs -------------------------------- */
+
+.acct-tabs {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    margin-block-end: 1.25rem;
+    padding-block-end: 0.6rem;
+    border-block-end: 1px solid var(--omega-line);
+}
+
+.acct-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    border: 0;
+    border-radius: var(--omega-radius-sm);
+    background: transparent;
+    color: var(--omega-text-soft);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.acct-tab:hover {
+    background: var(--omega-surface-2);
+    color: var(--omega-text-strong);
+}
+
+.acct-tab.is-active {
+    background: var(--omega-brand);
+    color: #fff;
+}
+
+/* ------------------------------ sign-in ------------------------------- */
+
+.acct-lead {
+    margin-block-end: 1rem;
+    line-height: var(--omega-leading-latin);
+}
+
+.acct-benefits {
+    list-style: none;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.acct-benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    color: var(--omega-text);
+}
+
+.acct-benefits iconify-icon {
+    color: var(--omega-brand);
+    flex: 0 0 auto;
+    margin-block-start: 0.15rem;
+}
+
+.acct-providers {
+    display: grid;
+    gap: 0.6rem;
+    margin-block-end: 1rem;
+}
+
+.acct-fineprint,
+.acct-hint {
+    font-size: 0.8rem;
+    color: var(--omega-text-soft);
+    line-height: 1.6;
+}
+
+.acct-fineprint {
+    text-align: center;
+}
+
+/* ------------------------------- panels ------------------------------- */
+
+.acct-panel {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.acct-section h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--omega-text-soft);
+    margin-block-end: 0.6rem;
+}
+
+.acct-identity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--omega-line);
+    border-radius: var(--omega-radius-sm);
+    background: var(--omega-surface-2);
+}
+
+.acct-identity strong {
+    display: block;
+    color: var(--omega-text-strong);
+}
+
+.acct-identity span {
+    font-size: 0.82rem;
+    color: var(--omega-text-soft);
+    overflow-wrap: anywhere;
+}
+
+.acct-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.acct-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--omega-line);
+    border-radius: var(--omega-radius-sm);
+    font-size: 0.88rem;
+}
+
+.acct-list li.is-empty {
+    justify-content: center;
+    border-style: dashed;
+    color: var(--omega-text-soft);
+    font-size: 0.84rem;
+}
+
+.acct-list li.is-revoked {
+    opacity: 0.55;
+}
+
+.acct-list em {
+    font-style: normal;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--omega-brand);
+}
+
+.acct-file-meta {
+    display: grid;
+    gap: 0.15rem;
+    min-inline-size: 0;
+}
+
+.acct-file-meta a,
+.acct-file-meta code {
+    color: var(--omega-text-strong);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.acct-file-meta code {
+    font-family: var(--omega-font-mono);
+    font-size: 0.82rem;
+    /* Keys and identifiers stay LTR even inside an RTL panel. */
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.acct-file-meta span {
+    font-size: 0.76rem;
+    color: var(--omega-text-soft);
+}
+
+.acct-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-block-end: 0.7rem;
+}
+
+.acct-stat strong {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--omega-brand);
+    line-height: 1;
+}
+
+.acct-stat span {
+    font-size: 0.84rem;
+    color: var(--omega-text-soft);
+}
+
+.acct-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* ------------------------------- forms -------------------------------- */
+
+.acct-form {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.acct-form input[type='text'],
+.acct-copyrow input {
+    inline-size: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--omega-line);
+    border-radius: var(--omega-radius-sm);
+    background: var(--omega-surface);
+    color: var(--omega-text-strong);
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+.acct-form input:focus-visible,
+.acct-copyrow input:focus-visible {
+    outline: 2px solid var(--omega-brand);
+    outline-offset: 1px;
+}
+
+.acct-subdomain {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.acct-subdomain input {
+    flex: 1;
+    min-inline-size: 0;
+}
+
+.acct-subdomain span {
+    font-family: var(--omega-font-mono);
+    font-size: 0.82rem;
+    color: var(--omega-text-soft);
+    white-space: nowrap;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.acct-copyrow {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.acct-copyrow input {
+    flex: 1;
+    min-inline-size: 0;
+    font-family: var(--omega-font-mono);
+    font-size: 0.8rem;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.acct-drop {
+    display: grid;
+    place-items: center;
+    gap: 0.4rem;
+    padding: 1.5rem 1rem;
+    border: 2px dashed var(--omega-line);
+    border-radius: var(--omega-radius-sm);
+    color: var(--omega-text-soft);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.acct-drop:hover {
+    border-color: var(--omega-brand);
+    color: var(--omega-brand);
+}
+
+.acct-keyreveal {
+    margin-block-start: 0.8rem;
+    padding: 0.8rem;
+    border: 1px solid var(--omega-gold);
+    border-radius: var(--omega-radius-sm);
+    background: rgba(240, 180, 41, 0.08);
+}
+
+.acct-keyreveal p {
+    font-size: 0.82rem;
+    margin-block-end: 0.5rem;
+    color: var(--omega-text-strong);
+}
+
+/* ------------------------------- danger ------------------------------- */
+
+.acct-danger {
+    padding: 1rem;
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    border-radius: var(--omega-radius-sm);
+    background: rgba(220, 38, 38, 0.05);
+}
+
+.acct-btn-danger {
+    background: #dc2626;
+    color: #fff;
+    margin-block-start: 0.6rem;
+}
+
+.acct-btn-danger:hover {
+    background: #b91c1c;
+}
+
+.acct-error {
+    padding: 0.8rem;
+    border-radius: var(--omega-radius-sm);
+    background: rgba(220, 38, 38, 0.08);
+    color: #dc2626;
+    font-size: 0.86rem;
+}
+
+/* ------------------------------ loading ------------------------------- */
+
+.acct-loading {
+    display: grid;
+    place-items: center;
+    padding: 2.5rem;
+    color: var(--omega-text-soft);
+}
+
+.acct-spin {
+    animation: omegaSpin 0.9s linear infinite;
+}
+
+@keyframes omegaSpin {
+    to { transform: rotate(360deg); }
+}

@@ -546,9 +546,13 @@
             renderBtcRate();
         });
 
-        // an unlock anywhere refreshes the grid badges
-        window.addEventListener('omega:unlocked', () => { renderLibraryGrid(); });
-        window.addEventListener('omega:affiliate-change', () => { renderLibraryGrid(); });
+        // An unlock anywhere refreshes the grid badges. These are dispatched
+        // on `document`, so listen there — a non-bubbling CustomEvent sent to
+        // document never reaches window.
+        document.addEventListener('omega:unlocked', () => { renderLibraryGrid(); });
+        document.addEventListener('omega:affiliate-change', () => { renderLibraryGrid(); });
+        // Signing in can unlock books the server already knows about.
+        window.addEventListener('omega:auth-change', () => { renderLibraryGrid(); });
     }
 
     if (document.readyState === 'loading') {

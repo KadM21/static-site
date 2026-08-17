@@ -20,6 +20,14 @@
     <!-- Iconify -->
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 
+    <!--
+      Google AdSense — same publisher id as index.html and /ads.txt.
+      Requires Rocket Loader OFF (see CLOUDFLARE-SETUP.md § Phase 4).
+    -->
+    <script async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+            crossorigin="anonymous"></script>
+
     <!-- Tailwind Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -140,6 +148,9 @@
                     <iconify-icon id="theme-icon" icon="lucide:moon" width="18"></iconify-icon>
                 </button>
 
+                <!-- Filled in by js/account-ui.js only when the API is reachable. -->
+                <div data-omega-account class="omega-account-slot"></div>
+
                 <div class="menu-wrap">
                     <button class="icon-btn" id="menu-toggle" aria-label="More" data-i18n-attr="aria-label:nav.menu">
                         <iconify-icon icon="lucide:more-vertical" width="18"></iconify-icon>
@@ -257,6 +268,9 @@
     <script src="js/affiliate-ui.js"></script>
     <script src="js/quiz.js"></script>
     <script src="js/bitcoin.js"></script>
+    <!-- Cloud layer: no-ops unless a Worker API is configured. -->
+    <script src="js/api.js"></script>
+    <script src="js/account-ui.js"></script>
     <script src="js/library.js"></script>
     <script src="js/library-ui.js"></script>
 </body>

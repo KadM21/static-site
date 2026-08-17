@@ -1,0 +1,24 @@
+# ===================================================================
+# books.metax.academy — crawler policy
+# -------------------------------------------------------------------
+# Note that robots.txt is a *request*, not access control. The Content
+# Studio is protected by authentication in the Worker; these rules only
+# keep it out of search results. See also the X-Robots-Tag header in
+# _headers and the <meta name="robots"> tag in admin.html.
+# ===================================================================
+
+User-agent: *
+
+# Staff tooling — not content.
+Disallow: /admin.html
+
+# The Worker API returns JSON; indexing it produces junk results.
+Disallow: /api/
+
+# Query-string form of a CMS page duplicates its clean URL. The clean
+# URLs themselves (/p/<slug>) stay crawlable.
+Disallow: /page.html?
+
+Allow: /
+
+Sitemap: https://books.metax.academy/sitemap.xml

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" id="meta-description" content="Meta-Ω — HumanIT · 2030B.">
+    <title>Meta-Ω</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236328FF'/%3E%3Ctext x='50%25' y='56%25' font-family='Inter,sans-serif' font-size='34' font-weight='800' fill='white' text-anchor='middle' dominant-baseline='middle'%3E%CF%A9%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+    <link rel="stylesheet" href="css/omega.css">
+
+    <!--
+      Dynamic page renderer
+      ---------------------
+      Pages authored in the Content Studio live in D1, not in git, so
+      they cannot be part of the static build. This shell fetches one
+      published page from /api/content/pages/:slug and renders it.
+
+      The API returns `html` already rendered *and escaped* by the same
+      markdownToHtml() the reader uses, so assigning it to innerHTML is
+      the intended contract, not a shortcut. The body is never trusted
+      raw markdown from the client.
+
+      Two ways in:
+        /page.html?slug=about
+        /about              (via the _redirects rule)
+    -->
+    <style>
+        .page-shell {
+            max-width: 46rem;
+            margin-inline: auto;
+            padding: 3.5rem 1.25rem 5rem;
+        }
+        .page-shell.is-wide { max-width: 68rem; }
+        .page-title {
+            font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .page-desc {
+            font-size: 1.05rem;
+            opacity: 0.72;
+            margin-bottom: 2.25rem;
+        }
+        .page-meta {
+            font-size: 0.8rem;
+            opacity: 0.55;
+            margin-top: 3rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(128, 128, 128, 0.22);
+        }
+        .page-state {
+            text-align: center;
+            padding: 5rem 1.25rem;
+            opacity: 0.7;
+        }
+        .page-state h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .page-state a { color: #6328FF; text-decoration: underline; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+
+<body class="app-body">
+
+    <header class="app-header">
+        <div class="app-header-inner">
+            <a class="app-brand" href="index.html">
+                <span class="app-brand-mark">Ω</span>
+                <span>Meta-Ω</span>
+            </a>
+            <span class="app-header-title" id="app-header-title"></span>
+            <nav class="app-header-nav">
+                <a class="icon-btn" href="library.html" aria-label="Library">
+                    <iconify-icon icon="lucide:library" width="18"></iconify-icon>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-state" id="page-loading">
+            <iconify-icon icon="lucide:loader-circle" width="26" class="animate-spin"></iconify-icon>
+        </div>
+
+        <div class="page-state" id="page-error" hidden>
+            <h1 id="page-error-title">Page not found</h1>
+            <p id="page-error-body">
+                This page may be unpublished or the address may be mistyped.
+            </p>
+            <p style="margin-top:1.25rem"><a href="index.html">Return to the homepage</a></p>
+        </div>
+
+        <article class="page-shell prose" id="page-shell" hidden>
+            <h1 class="page-title" id="page-title"></h1>
+            <p class="page-desc" id="page-desc" hidden></p>
+            <div id="page-body"></div>
+            <div class="page-meta" id="page-updated" hidden></div>
+        </article>
+    </main>
+
+    <script src="js/i18n.js"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            /* Same base resolution as js/api.js and js/admin-api.js — an
+               explicit override first so a local wrangler dev can be used. */
+            function apiBase() {
+                try {
+                    const stored = localStorage.getItem('omega_api_base');
+                    if (stored) return stored.replace(/\/+$/, '');
+                } catch (e) { /* private mode */ }
+                if (window.OMEGA_API_BASE) return String(window.OMEGA_API_BASE).replace(/\/+$/, '');
+                const host = location.hostname;
+                if (host === 'metax.academy' || host.endsWith('.metax.academy')) {
+                    return 'https://api.metax.academy';
+                }
+                return '';
+            }
+
+            function slugFromLocation() {
+                const q = new URLSearchParams(location.search).get('slug');
+                if (q) return q.trim();
+                // /about  → 'about'   (when _redirects rewrites to this shell)
+                const seg = location.pathname.replace(/^\/+|\/+$/g, '').split('/').pop() || '';
+                if (seg && seg !== 'page.html') return seg.replace(/\.html$/, '');
+                return '';
+            }
+
+            function show(id) {
+                ['page-loading', 'page-error', 'page-shell'].forEach(function (x) {
+                    document.getElementById(x).hidden = (x !== id);
+                });
+            }
+
+            function fail(title, body) {
+                document.getElementById('page-error-title').textContent = title;
+                if (body) document.getElementById('page-error-body').textContent = body;
+                show('page-error');
+            }
+
+            /* Arabic in the body should read right-to-left even though the
+               shell is LTR — same heuristic the studio uses. */
+            function isArabic(text) {
+                return /[\u0600-\u06FF\u0750-\u077F]/.test(String(text || ''));
+            }
+
+            async function load() {
+                const slug = slugFromLocation();
+                if (!slug) {
+                    fail('No page requested', 'Add ?slug=<page> to the address.');
+                    return;
+                }
+
+                let res, data;
+                try {
+                    res = await fetch(apiBase() + '/api/content/pages/' + encodeURIComponent(slug), {
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    data = await res.json();
+                } catch (e) {
+                    fail('Could not reach the server', 'Check your connection and try again.');
+                    return;
+                }
+
+                if (!res.ok || !data || !data.page) {
+                    fail('Page not found',
+                         'This page may be unpublished or the address may be mistyped.');
+                    return;
+                }
+
+                const p = data.page;
+
+                document.title = p.title + ' · Meta-Ω';
+                const md = document.getElementById('meta-description');
+                if (p.description) md.setAttribute('content', p.description);
+
+                // Honour the author's noindex flag before anything is painted.
+                if (p.noindex) {
+                    const robots = document.createElement('meta');
+                    robots.name = 'robots';
+                    robots.content = 'noindex, nofollow';
+                    document.head.appendChild(robots);
+                }
+
+                const shell = document.getElementById('page-shell');
+                if (p.layout === 'wide') shell.classList.add('is-wide');
+
+                const titleEl = document.getElementById('page-title');
+                titleEl.textContent = p.title;
+                if (isArabic(p.title)) titleEl.setAttribute('dir', 'rtl');
+
+                document.getElementById('app-header-title').textContent = p.title;
+
+                if (p.description) {
+                    const d = document.getElementById('page-desc');
+                    d.textContent = p.description;
+                    if (isArabic(p.description)) d.setAttribute('dir', 'rtl');
+                    d.hidden = false;
+                }
+
+                const bodyEl = document.getElementById('page-body');
+                // Pre-rendered and escaped server-side by markdownToHtml().
+                bodyEl.innerHTML = p.html || '';
+                if (isArabic(bodyEl.textContent)) {
+                    bodyEl.setAttribute('dir', 'rtl');
+                    bodyEl.style.textAlign = 'start';
+                }
+
+                if (p.updatedAt) {
+                    const u = document.getElementById('page-updated');
+                    const when = new Date(p.updatedAt.replace(' ', 'T') + 'Z');
+                    u.textContent = 'Last updated ' +
+                        (isNaN(when) ? p.updatedAt : when.toLocaleDateString(undefined, {
+                            year: 'numeric', month: 'long', day: 'numeric'
+                        }));
+                    u.hidden = false;
+                }
+
+                show('page-shell');
+            }
+
+            load();
+        })();
+    </script>
+</body>
+
+</html>
