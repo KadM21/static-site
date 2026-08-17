@@ -1,0 +1,92 @@
+# ===================================================================
+# Cloudflare Pages — response headers for books.metax.academy
+# -------------------------------------------------------------------
+# Pages applies the first matching rule set per path, and rules are
+# additive across matches. Order matters: put the broad rule first,
+# then narrow overrides.
+#
+# Test after deploying:
+#   curl -sI https://books.metax.academy/ | grep -i -E 'strict|content-security|x-frame'
+# ===================================================================
+
+/*
+  # Clickjacking: the library is never meant to be framed.
+  X-Frame-Options: SAMEORIGIN
+  # Stop browsers guessing a type other than the one we send.
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Deny hardware the library never uses.
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+  # HSTS. Add `preload` only once you are certain every metax.academy
+  # subdomain will serve HTTPS forever — the preload list is hard to leave.
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-XSS-Protection: 1; mode=block
+
+  # Content Security Policy
+  # -----------------------
+  # 'unsafe-inline'/'unsafe-eval' in script-src are unavoidable here: the
+  # Tailwind Play CDN compiles classes at runtime and the pages carry inline
+  # bootstrap scripts. Tighten this by building Tailwind ahead of time and
+  # moving the inline blocks into files, then drop both keywords.
+  #
+  # The AdSense entries are required for ads to render at all; removing any
+  # of them shows blank ad slots with a console CSP violation.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://code.iconify.design https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.googletagmanager.com https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.metax.academy https://api.binance.com https://data-api.binance.vision https://api-gcp.binance.com https://api.iconify.design https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+# ---------------------------------------------------------------- assets
+# Hashed/immutable-by-convention assets. Bump a query string or filename
+# when you change one; a year of caching is otherwise a footgun.
+
+/css/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/js/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Generated book JSON: safe to cache hard, rebuilt with new names.
+/books/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/data/*
+  Cache-Control: public, max-age=86400
+
+# ---------------------------------------------------------------- pages
+# HTML must revalidate or readers keep seeing yesterday's library.
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/library.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# CMS-backed pages: the shell is static but its content is fetched per
+# request, so the shell itself must never be held in a cache.
+/page.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# ---------------------------------------------------------------- admin
+# The Content Studio is a staff tool. It ships in the same Pages
+# deployment as the public site (there is no second origin to put it
+# on), so it is fenced off with headers rather than by location.
+#
+# The <meta name="robots"> in admin.html covers crawlers that read the
+# document; X-Robots-Tag covers those that only read headers, and DENY
+# stops the login form being framed for clickjacking.
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  X-Frame-Options: DENY
+  Cache-Control: no-store, max-age=0
+  Referrer-Policy: no-referrer
+
+# ---------------------------------------------------------------- ads.txt
+# Google's crawler needs text/plain; Pages would otherwise sniff it as
+# application/octet-stream and the file is silently ignored.
+
+/ads.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600

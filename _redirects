@@ -1,0 +1,50 @@
+# ===================================================================
+# Cloudflare Pages — redirects for books.metax.academy
+# -------------------------------------------------------------------
+# Format:  /source  /destination  [status]
+# First match wins. Splats (*) capture the remainder as :splat.
+#
+# Note: this is a multi-page static site, NOT a single-page app, so
+# there is deliberately no `/* /index.html 200` catch-all — that would
+# turn every genuine 404 into the homepage and hide broken links.
+# ===================================================================
+
+# Friendly aliases for the reader.
+/read              /library.html                 302
+/books             /library.html                 302
+/library           /library.html                 302
+
+# Deep links: /read/<book> opens that book directly.
+/read/*            /library.html?book=:splat     302
+
+# API calls that land here by mistake go to the Worker rather than 404.
+# Proxying (200) is not possible from _redirects, so this is a visible
+# redirect — the frontend should call api.metax.academy directly.
+/api/*             https://api.metax.academy/api/:splat  307
+
+# Legacy paths from the course-series version of this site.
+/course            /library.html                 301
+/courses           /library.html                 301
+/index.htm         /                             301
+
+# Well-known files people try by hand.
+/privacy           /#privacy                     302
+/contact           /#contact                     302
+
+# ===================================================================
+# CMS pages (authored in the Content Studio, stored in D1)
+# -------------------------------------------------------------------
+# These are NOT part of the static build — page.html fetches them from
+# /api/content/pages/:slug at runtime. Each published page needs one
+# line here so it gets a clean URL; add a line when you publish a page
+# and remove it when you unpublish. See PAGES-GUIDE.md § Clean URLs.
+#
+# A blanket `/* /page.html 200` is deliberately avoided: it would
+# swallow every genuine 404 and mask broken links across the site.
+# ===================================================================
+/p/*               /page.html?slug=:splat        200
+
+# Named pages — uncomment/add as you publish them.
+# /about           /page.html?slug=about         200
+# /terms           /page.html?slug=terms         200
+# /faq             /page.html?slug=faq           200

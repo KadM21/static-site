@@ -21,7 +21,57 @@
     'use strict';
 
     const DB = () => window.OmegaDB;
+    const API = () => window.OmegaAPI;
     const t = (k, v) => (window.I18N ? window.I18N.t(k, v) : k);
+
+    /* ------------------------------ unlock events -------------------------- */
+
+    /**
+     * Announce a newly-granted unlock, once, from one place.
+     *
+     * `bubbles: true` matters: listeners are split between `document`
+     * (library-ui) and `window` (main.js), and a non-bubbling event
+     * dispatched on document never reaches window — which is why the home
+     * grid used to need a reload to notice an unlock.
+     *
+     * Also mirrors the grant to the cloud when the reader is signed in, so
+     * an unlock earned here survives a cleared browser and follows them to
+     * their phone. The server only trusts what it can verify; anything else
+     * it quietly ignores.
+     */
+    function notifyUnlock(bookId, mode, evidence) {
+        if (!bookId) return;
+        try {
+            document.dispatchEvent(new CustomEvent('omega:unlocked', {
+                bubbles: true,
+                detail: { bookId, mode, evidence }
+            }));
+        } catch (e) { /* no CustomEvent: nothing to announce to */ }
+
+        const api = API();
+        if (api && api.enabled && api.signedIn && api.signedIn()) {
+            // Fire-and-forget: a failed sync must never block reading.
+            Promise.resolve(api.pushUnlock(bookId, mode, evidence)).catch(() => {});
+        }
+    }
+
+    /**
+     * Has the server already granted this book to the signed-in reader?
+     *
+     * OmegaAPI mirrors server entitlements into IndexedDB on boot, so this
+     * is a second line of defence for the case where evaluation happens
+     * before that merge finishes.
+     */
+    function cloudUnlock(bookId) {
+        const api = API();
+        if (!api || !api.enabled || !api.signedIn || !api.signedIn()) return null;
+        try {
+            const found = api.entitlements().find((e) => e && e.bookId === bookId);
+            return found || null;
+        } catch (e) {
+            return null;
+        }
+    }
 
     /* --------------------------- rule resolution --------------------------- */
 
@@ -74,12 +124,28 @@
             return { allowed: true, mode, reason: 'unlocked', unlock, progress: null, rule };
         }
 
+        // Signed in on a fresh device: the server remembers what this browser
+        // does not. Write the row locally so offline reading works next time.
+        const cloud = cloudUnlock(book.id);
+        if (cloud) {
+            await DB().grantUnlock(book.id, cloud.mode || 'grant', { source: 'cloud' });
+            return {
+                allowed: true,
+                mode,
+                reason: 'unlocked-cloud',
+                unlock: await DB().getUnlock(book.id),
+                progress: null,
+                rule
+            };
+        }
+
         if (mode === 'quiz') {
             const best = await DB().getBestQuizScore(book.id);
             const need = passScore(book);
             if (best >= need) {
                 // Self-heal: the attempt passed but the unlock row is missing.
                 await DB().grantUnlock(book.id, 'quiz', { score: best });
+                notifyUnlock(book.id, 'quiz', { score: best });
                 return {
                     allowed: true,
                     mode,
@@ -97,6 +163,7 @@
             const need = minAffiliates(book);
             if (have >= need) {
                 await DB().grantUnlock(book.id, 'affiliate', { referrals: have });
+                notifyUnlock(book.id, 'affiliate', { referrals: have });
                 return {
                     allowed: true,
                     mode,
@@ -113,6 +180,7 @@
             const purchases = await DB().getPurchases(book.id);
             if (purchases.length) {
                 await DB().grantUnlock(book.id, 'purchase', { txid: purchases[0].txid });
+                notifyUnlock(book.id, 'purchase', { txid: purchases[0].txid });
                 return {
                     allowed: true,
                     mode,
@@ -166,6 +234,7 @@
 
     async function grantFromQuiz(book, score) {
         await DB().grantUnlock(book.id, 'quiz', { score });
+        notifyUnlock(book.id, 'quiz', { score });
         return evaluate(book);
     }
 
@@ -173,12 +242,14 @@
         const have = await DB().countConfirmedReferrals();
         if (have < minAffiliates(book)) return evaluate(book);
         await DB().grantUnlock(book.id, 'affiliate', { referrals: have });
+        notifyUnlock(book.id, 'affiliate', { referrals: have });
         return evaluate(book);
     }
 
     async function grantFromPurchase(book, txid, rateUSD) {
         await DB().savePurchase({ txid, bookId: book.id, priceBTC: priceBTC(book), rateUSD });
         await DB().grantUnlock(book.id, 'purchase', { txid });
+        notifyUnlock(book.id, 'purchase', { txid });
         return evaluate(book);
     }
 
@@ -199,11 +270,31 @@
         return granted;
     }
 
+    /**
+     * Re-evaluate every gated book after the cloud session settles, so a
+     * reader who signs in sees the newly-unlocked books straight away.
+     */
+    async function refreshFromCloud() {
+        if (!window.LIBRARY) return [];
+        const granted = [];
+        for (const book of window.LIBRARY.allBooks()) {
+            if (modeOf(book) === 'free') continue;
+            if (await DB().getUnlock(book.id)) continue;
+            const res = await evaluate(book);
+            if (res.allowed) granted.push(book);
+        }
+        return granted;
+    }
+
     window.OmegaAccess = {
         ruleFor, modeOf, modeMeta, ruleSentence,
         passScore, minAffiliates, priceBTC,
         evaluate,
         grantFromQuiz, grantFromAffiliates, grantFromPurchase,
-        refreshAffiliateGates
+        refreshAffiliateGates, refreshFromCloud,
+        notifyUnlock
     };
+
+    // A completed sign-in can bring unlocks with it.
+    window.addEventListener('omega:auth-change', () => { refreshFromCloud(); });
 })();

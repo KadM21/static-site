@@ -20,6 +20,18 @@
     <!-- Iconify -->
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 
+    <!--
+      Google AdSense
+      --------------
+      Replace ca-pub-XXXXXXXXXXXXXXXX with your publisher id, and mirror it
+      in /ads.txt. Cloudflare's Rocket Loader must stay OFF for this domain:
+      it defers scripts in a way AdSense's verification crawler treats as a
+      missing tag. See CLOUDFLARE-SETUP.md § Phase 4.
+    -->
+    <script async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+            crossorigin="anonymous"></script>
+
     <!-- Tailwind Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -147,6 +159,13 @@
                             data-i18n-attr="aria-label:nav.theme">
                         <iconify-icon id="theme-icon" icon="lucide:sun" width="18"></iconify-icon>
                     </button>
+
+                    <!--
+                      Account control. Filled in by js/account-ui.js only when
+                      a Worker API is reachable; stays empty on a plain static
+                      deploy so no dead button is ever shown.
+                    -->
+                    <div data-omega-account class="omega-account-slot"></div>
 
                     <a class="omega-btn omega-btn-primary omega-btn-sm hidden sm:inline-flex" href="library.html">
                         <iconify-icon icon="lucide:book-open" width="16"></iconify-icon>
@@ -530,6 +549,9 @@
     <script src="js/affiliate-ui.js"></script>
     <script src="js/quiz.js"></script>
     <script src="js/bitcoin.js"></script>
+    <!-- Cloud layer: no-ops unless a Worker API is configured. -->
+    <script src="js/api.js"></script>
+    <script src="js/account-ui.js"></script>
     <script src="js/main.js"></script>
 </body>
 

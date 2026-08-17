@@ -1,0 +1,11 @@
+# Authorized Digital Sellers for books.metax.academy
+# https://iabtechlab.com/ads-txt/
+#
+# Replace pub-XXXXXXXXXXXXXXXX with the publisher id shown in your AdSense
+# account (Account → Settings → Account information). It must match the
+# `client=ca-pub-...` value in the <script> tag in index.html and
+# library.html, or AdSense reports "Earnings at risk".
+#
+# The trailing value f08c47fec0942fa9 is Google's certification authority
+# id and is the same for every publisher — do not change it.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa9
